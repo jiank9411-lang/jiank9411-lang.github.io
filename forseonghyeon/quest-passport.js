@@ -1,0 +1,73 @@
+/* Birthday Quest 0113 — passport, achievements and opt-in leaderboard. */
+(()=>{
+'use strict';
+const API='https://time-machine-seat-0113.smartdragonfly64.chatgpt.site/api/game-scores';
+const KEY='forseonghyeon.passport.v1', prefixes=['LittleFox','MoonExplorer','GoldenStar','PeachCloud','Capricorn','MelodyFan','DreamSeeker','BirthdayScout','CosmicFriend','SeanShine'];
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{count:0}}catch{return {count:0}}};
+let saved=read(),run=null, view=false, tab='speed', busy=false, message='', scores=[], total=0, loaded=false, lastRender='', prevState=state;
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+const initial=()=>({id:uid(),started:performance.now(),hints:0,searchHints:0,musicMisses:0,mistakes:0,retries:0,hidden:false,stamps:[]});
+const timeFmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const badgeList=r=>[
+ ['FOX','Little Fox Explorer',true],['9/9','Master Detective',r.searchHints===0],['♪','Melody Master',r.musicMisses===0],['PAW','CORTIS Catcher',true],['13★','Capricorn Guardian',true],['0113','The 0113 Legend',r.hints===0&&r.mistakes===0&&r.retries===0],['0?','No Help Needed',r.hints===0],['★','The Hidden Star',r.hidden],['11:13','11:13',r.seconds===673],['2X','One More Adventure',r.runNumber>=2]
+].filter(x=>x[2]);
+const style=document.createElement('style');style.textContent=`
+#quest-passport{margin:16px 0;padding:20px 14px;background:#34283f;border:2px solid #bd956e;border-radius:8px;color:#f8e7d4;text-align:center}
+#quest-passport[hidden],#quest-hall-open[hidden]{display:none!important}
+#quest-passport h2{font-size:clamp(20px,4vw,30px);color:#ffe3ae;margin:4px 0 12px}
+#quest-passport p{line-height:1.5;font-size:15px}
+#quest-passport .qp-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+#quest-passport .qp-card{max-width:540px;margin:0 auto 14px;display:block;width:100%;height:auto;image-rendering:auto;border:1px solid #d8ae80;border-radius:5px}
+#quest-passport .qp-badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+#quest-passport .qp-badge{border:1px solid #af877a;background:#49384f;padding:12px 6px;border-radius:4px;font-size:13px}
+#quest-passport .qp-badge b{display:block;color:#ffe1a2;font-size:19px;margin-bottom:5px}
+#quest-passport .qp-table{margin:15px auto 0;max-width:590px}
+#quest-passport .qp-score{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;text-align:left;gap:9px;padding:12px 8px;border-bottom:1px solid #775f79}
+#quest-passport .qp-score small{display:block;color:#d3b9c7;font-size:12px;margin-top:4px}
+#quest-passport select{padding:10px;background:#fff0d8;border:1px solid #bd956e;border-radius:4px;font:inherit;color:#3e2e41;max-width:100%}
+#quest-passport .qp-status{min-height:22px;color:#ffe3ae}
+#quest-passport button[aria-pressed=true]{background:#ffe3a4;color:#3a2a41;outline:2px solid #fff0ce}
+#quest-hall-open{display:block;margin:14px auto}
+`;document.head.append(style);
+const section=document.createElement('section');section.id='quest-passport';section.hidden=true;section.setAttribute('aria-label','Birthday passport and leaderboard');
+const hall=document.createElement('button');hall.id='quest-hall-open';hall.textContent='🏆 HALL OF FAME';hall.hidden=true;
+const parent=document.querySelector('main'),chapter=document.getElementById('chapter');if(parent.insertBefore){parent.insertBefore(hall,chapter);parent.insertBefore(section,chapter)}else parent.append(hall,section);
+const el=(tag,str,par=section)=>{let n=document.createElement(tag);if(str!==undefined)n.textContent=str;par.append(n);return n};
+const btn=(str,f,par=section)=>{let n=el('button',str,par);n.type='button';n.onclick=f;return n};
+const row=()=>{const n=el('div');n.className='qp-actions';return n};
+function changeAlias(r,p){r.alias=p+'-'+r.id.replace(/-/g,'').slice(0,4).toUpperCase();persist();render(true)}
+function finish(){if(!run||run.stamps.length<5)return;run.stamps.push('Letters');run.seconds=Math.max(1,Math.round((performance.now()-run.started)/1000));run.date=new Date().toISOString();run.runNumber=(saved.count||0)+1;run.alias=prefixes[parseInt(run.id.slice(0,2),16)%prefixes.length]+'-'+run.id.replace(/-/g,'').slice(0,4).toUpperCase();const archive=saved.archive||[];if(saved.last?.deleteToken)archive.push(saved.last);saved={...saved,archive,count:run.runNumber,last:{...run}};persist();view=true;loaded=false;message='';run=null;render(true)}
+function stamp(s){if(run&&!run.stamps.includes(s))run.stamps.push(s)}
+function track(){if(state!==prevState){if(state==='search'&&prevState==='guide')run=initial();if(state==='music'&&found.size===9)stamp('Memories');if(state==='hunt'&&rhythmOK)stamp('Melody');if(state==='constellation'&&membersFound.size===4)stamp('Friends');if(state==='stage'&&skyLit.size===6)stamp('Capricorn');if(state==='end'&&prevState==='stage')stamp('Birthday');if(state==='letters'&&prevState==='secret')finish();if(state==='start'){run=null;view=false;section.hidden=true}prevState=state}
+ if(run&&state==='constellation'&&cosmicMode==='hub'&&skyLit.size<6&&!run.hidden&&Math.hypot(spaceX-2070,spaceY-1320)<70){run.hidden=true;skyMessage='Secret star discovered! A special badge awaits.';rewardTing()}
+ hall.hidden=state==='start'||!['guide','end','secret','letters'].includes(state);if(state!=='letters'&&state!=='secret'&&state!=='end'&&state!=='guide'){section.hidden=true;view=false}else if(view&&!section.hidden)render();
+}
+const previousSync=sync;sync=function(){previousSync();track()};
+const previousReset=reset;reset=function(){run=null;view=false;section.hidden=true;previousReset()};
+function hook(name,wrap){/* global function hooks are declared below explicitly */}
+const oldHint=hint;hint=function(){let h=hintsLeft;oldHint();if(run&&hintsLeft<h){run.hints+=h-hintsLeft;run.searchHints+=h-hintsLeft}};
+const oldHuntHint=huntHint;huntHint=function(){let h=huntHintsLeft;oldHuntHint();if(run&&huntHintsLeft<h)run.hints+=h-huntHintsLeft};
+const oldSkyHint=skyHint;skyHint=function(){let h=skyHints;oldSkyHint();if(run&&skyHints<h)run.hints+=h-skyHints};
+const oldFail=failRhythm;failRhythm=function(n){if(run){run.musicMisses++;run.mistakes++}return oldFail(n)};
+const oldDamage=cosmicDamage;cosmicDamage=function(reason){let h=cosmicHearts;oldDamage(reason);if(run&&cosmicHearts<h)run.mistakes++};
+const oldUnlock=unlock;unlock=function(){if(run&&modal&&$('digits').value!==loot[modal][1])run.mistakes++;return oldUnlock()};
+const oldRetry=retryCurrentStage;retryCurrentStage=function(){if(run&&['search','music','hunt','constellation','stage'].includes(state))run.retries++;return oldRetry()};
+const oldCosmicRetry=cosmicRetry;cosmicRetry=function(){if(run&&cosmicMode==='trial')run.retries++;return oldCosmicRetry()};
+const oldStartRhythm=startRhythm;startRhythm=function(){if(run&&rhythmDone&&!rhythmOK)run.retries++;return oldStartRhythm()};
+const oldWorld=drawCosmicWorld;drawCosmicWorld=function(now){oldWorld(now);if(run&&!run.hidden&&cosmicMode==='hub'&&skyLit.size<6){const x=2070-spaceCamX,y=1320-spaceCamY;if(x>20&&x<940&&y>115&&y<600){starShape(x,y,3,'#d8aedb')}}};
+function drawPassport(r,c){const ctx=c.getContext('2d');c.width=960;c.height=1280;const bg='#292237',gold='#e7bb80',cream='#fff0da',pink='#c695ab';ctx.fillStyle=bg;ctx.fillRect(0,0,960,1280);const box=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)};const line=(x,y,xx,yy,col=gold,w=3)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.stroke()};const txt=(s,x,y,size=22,col=cream,bold=false)=>{ctx.font=(bold?'bold ':'')+size+'px monospace';ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(s,x,y)};ctx.strokeStyle=gold;ctx.lineWidth=6;ctx.strokeRect(24,24,912,1232);ctx.strokeStyle='#7f647a';ctx.lineWidth=2;ctx.strokeRect(40,40,880,1200);for(let i=0;i<80;i++){const x=60+(i*137)%840,y=65+(i*71)%1150;box(x,y,3,3,i%6===0?gold:'#65506d')}
+ txt('THE BIRTHDAY QUEST',480,103,36,gold,true);txt('0113  /  ADVENTURE PASSPORT',480,147,25);ctx.fillStyle='#4a3951';ctx.beginPath();ctx.moveTo(480,175);ctx.lineTo(650,247);ctx.lineTo(650,418);ctx.lineTo(480,510);ctx.lineTo(310,418);ctx.lineTo(310,247);ctx.closePath();ctx.fill();ctx.strokeStyle=gold;ctx.lineWidth=5;ctx.stroke();const pts=skyPoints.map(([a,b])=>[332+(a-150)/654*296,250+(b-173)/286*137]);for(const [a,b] of skyLinks)line(...pts[a],...pts[b],pink,2);for(const [x,y] of pts){box(x-4,y-4,8,8,gold)}const prior=g;try{g=ctx;animal(424,278,'Seonghyeon',8)}finally{g=prior}
+ const title=badgeList(r).some(x=>x[0]==='0113')?'THE 0113 LEGEND':'CAPRICORN GUARDIAN';txt(title,480,565,38,gold,true);txt(r.alias,480,610,30,cream,true);txt('PLAYER #'+r.id.replace(/-/g,'').slice(0,8).toUpperCase(),480,646,20,pink);txt('TIME '+timeFmt(r.seconds)+'   HINTS '+r.hints+'   RETRIES '+r.retries,480,694,22);
+ const labels=['MEMORIES','MELODY','FRIENDS','CAPRICORN','BIRTHDAY','LETTERS'];const symbols=['9/9','25/25','4/4','13/13','0113','✉'];for(let i=0;i<6;i++){const x=95+(i%3)*265,y=725+Math.floor(i/3)*105;box(x,y,240,90,'#47364e');ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.strokeRect(x,y,240,90);txt(symbols[i],x+120,y+37,27,gold,true);txt(labels[i],x+120,y+68,18)}
+ const earned=badgeList(r);txt(earned.length+' ACHIEVEMENTS EARNED',480,977,25,gold,true);const names=earned.map(x=>x[1]);let lines=[],cur='';for(const n of names){if((cur+' · '+n).length>58){lines.push(cur);cur=n}else cur=cur?cur+' · '+n:n}if(cur)lines.push(cur);lines.slice(0,4).forEach((l,i)=>txt(l,480,1015+26*i,19));txt('Every little memory led you here.',480,1145,24,cream);txt('FOR SEONGHYEON  •  '+r.date.slice(0,10),480,1185,20,gold);txt('jiank9411-lang.github.io/forseonghyeon/',480,1214,15,pink);
+}
+async function saveImage(r){const c=document.createElement('canvas');drawPassport(r,c);c.toBlob(async blob=>{if(!blob)return;const file=new File([blob],'0113-Birthday-Passport.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'My 0113 Birthday Passport'});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)},'image/png')}
+async function request(method='GET',body=null){const res=await fetch(API+(method==='GET'?'?sort='+tab:''),{method,cache:'no-store',...(body?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});const data=await res.json();if(!res.ok)throw Error(data.error||'Leaderboard unavailable.');return data}
+async function refresh(){if(busy)return;busy=true;message='Loading leaderboard…';render(true);try{const d=await request();scores=d.scores||[];total=d.total||0;loaded=true;message=''}catch(e){loaded=false;scores=[];message='Online ranks unavailable. Your passport is still saved on this device.'}finally{busy=false;render(true)}}
+async function publish(r){if(busy||r.published)return;busy=true;message='Publishing score…';render(true);try{r.deleteToken=r.deleteToken||uid();persist();const data=await request('POST',{id:r.id,token:r.deleteToken,alias:r.alias,seconds:r.seconds,hints:r.hints,mistakes:r.mistakes,retries:r.retries,hidden:r.hidden,runNumber:r.runNumber,searchHints:r.searchHints,musicMisses:r.musicMisses});r.published=true;r.deleteToken=data.token;persist();message='Score published!';}catch(e){message=e.message}finally{busy=false;render(true);if(r.published)refresh()}}
+async function remove(r){if(busy||!r.deleteToken)return;busy=true;try{await request('DELETE',{id:r.id,token:r.deleteToken});r.published=false;delete r.deleteToken;persist();message='Score removed.'}catch(e){message=e.message}finally{busy=false;render(true);refresh()}}
+function render(force=false){if(!view)return;section.hidden=false;let r=saved.last;const key=JSON.stringify([r?.id,r?.alias,r?.published,tab,busy,message,total,loaded,scores]);if(!force&&key===lastRender)return;lastRender=key;section.replaceChildren();el('h2',r?'YOUR 0113 ADVENTURE PASSPORT':'THE 0113 HALL OF FAME');if(r){const c=el('canvas');c.className='qp-card';c.setAttribute('aria-label','Completed birthday passport');drawPassport(r,c);const b=el('div');b.className='qp-badges';for(const [sym,name] of badgeList(r)){const d=el('div',undefined,b);d.className='qp-badge';el('b',sym,d);el('span',name,d)}const actions=row();btn('SAVE / SHARE PASSPORT PNG',()=>saveImage(r),actions);if(!r.published){const label=el('label','Choose a game nickname (no personal details):');const select=el('select',undefined,label);for(const p of prefixes){const o=el('option',p,select);o.value=p}select.value=r.alias.split('-')[0];select.onchange=()=>changeAlias(r,select.value);el('p','Publishing is optional. Your game nickname, result and time will be visible to everyone.');btn('PUBLISH MY SCORE',()=>publish(r)).disabled=busy}else{el('p','Your score is public.');btn('REMOVE MY SCORE',()=>remove(r)).disabled=busy}btn('PLAY AGAIN',()=>reset(),row());const prior=(saved.archive||[]).filter(x=>x.deleteToken);if(prior.length){el('h2','Earlier published scores');for(const old of prior){const a=row();el('span',old.alias+' · '+timeFmt(old.seconds),a);btn('REMOVE',()=>remove(old),a).disabled=busy}}}else el('p','Finish the adventure and reach the birthday letter wall to earn your signature passport.');el('h2','THE 0113 HALL OF FAME');const tabs=row();for(const [k,label] of [['speed','SPEEDRUN'],['perfect','PERFECT RUN'],['all','ALL FINISHERS']]){const b=btn(label,()=>{tab=k;scores=[];loaded=false;refresh()},tabs);b.disabled=busy;b.setAttribute('aria-pressed',String(tab===k))}const refreshButton=btn('REFRESH RANKS',refresh,tabs);refreshButton.disabled=busy;const status=el('p',message||(!loaded?'Tap Refresh to load scores.':total+' public finishes'));status.className='qp-status';const list=el('div');list.className='qp-table';scores.forEach((s,i)=>{const q=el('div',undefined,list);q.className='qp-score';el('b',String(i+1).padStart(2,'0'),q);const t=el('div',s.alias,q);el('small',s.hints+' hints · '+s.mistakes+' errors · '+s.retries+' retries',t);el('b',timeFmt(s.seconds),q)});if(loaded&&!scores.length)el('p','Be the first to enter the Hall of Fame.');el('p','Fan-made, self-reported gameplay scores; not an official competition.');btn('CLOSE',()=>{view=false;section.hidden=true});}
+hall.onclick=()=>{view=true;render(true);refresh();section.scrollIntoView({behavior:'smooth',block:'start'})};
+track();
+})();
