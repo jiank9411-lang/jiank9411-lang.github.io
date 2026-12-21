@@ -3,17 +3,19 @@
 'use strict';
 window.starlightExpress=true;
 const checkpoints=[0,4,8,13],stations=['Moonlight Station','Saturn Junction','Capricorn Line'],laneNames=['LEFT','MIDDLE','RIGHT'];
-let index=0,station=0,lane=1,trainX=480,elapsed=0,phase='station',route=[],hinted=false,secretTapped=false,delay=0;
-const length=()=>[3300,3000,2750][station],lx=n=>250+n*230;
+let index=0,station=0,lane=1,trainX=480,elapsed=0,phase='station',route=[],hinted=false,secretTapped=false,delay=0,hazardPassed=false;
+const length=()=>route[index]?.early!=null?[3400,3400,3100][station]:[2850,2450,2150][station],lx=n=>250+n*230;
+const hazardAt=.46;
 const section=()=>Math.min(2,station);
 const randomLane=()=>Math.floor(Math.random()*3);
 function update(message){skyMessage=message;chapterKey='';uiKey='';sync()}
-function makeRoute(){route=[];for(let i=0;i<13;i++){let star=randomLane();if(i>1&&route[i-1].star===star&&route[i-2].star===star)star=(star+1)%3;route.push({star,blocked:(star+1+Math.floor(Math.random()*2))%3})}}
+function makeRoute(){route=[];for(let i=0;i<13;i++){let star=randomLane();if(i>1&&route[i-1].star===star&&route[i-2].star===star)star=(star+1)%3;route.push({star,blocked:(star+1+Math.floor(Math.random()*2))%3,early:[5,7,9,11,12].includes(i)?star:null})}}
 resetConstellation=function(){skyLit=new Set();skyEdges=new Set();skyHints=3;cosmicMode='hub';cosmicHearts=3;cosmicFailed=false;cosmicPortalReady=false;cosmicCodeOpen=false;cosmicFinishTime=0;cosmicInvulnerable=0;spaceX=1120;spaceY=750;spaceCamX=1240;spaceCamY=1140;phase='station';index=0;station=0;lane=1;trainX=480;elapsed=0;delay=0;hinted=false;secretTapped=false;makeRoute();skyMessage='All aboard the Starlight Express! Collect 13 fallen stars on the way to Capricorn.'};
 cosmicIndex=()=>section();
 cosmicCount=()=>index;
 treasureClue=()=> 'Switch to the track with the golden star before it reaches the train.';
-function board(){if(phase!=='station')return;unlockEffects();phase='running';cosmicMode='trial';lane=1;trainX=480;elapsed=0;hinted=false;clearInput();update('Switch tracks before the star reaches the golden line!')}
+function junctionMessage(){return route[index]?.early!=null?'Meteor first! Dodge it, then return to the golden star track.':'Switch tracks before the star reaches the golden line!'}
+function board(){if(phase!=='station')return;unlockEffects();phase='running';cosmicMode='trial';lane=1;trainX=480;elapsed=0;hinted=false;hazardPassed=false;clearInput();update(junctionMessage())}
 window.trainChoose=function(n){if(state!=='constellation'||phase!=='running'||cosmicFailed)return;lane=clamp(n,0,2)};
 spaceStep=function(dx,dy){if(dx<0)window.trainChoose(0);else if(dx>0)window.trainChoose(2);else if(dy!==0)window.trainChoose(1)};
 treasureInspect=function(){if(state!=='constellation')return;if(skyLit.size===6){finishSky();return}if(cosmicFailed){cosmicRetry();return}if(phase==='station')board()};
@@ -23,10 +25,10 @@ function accept(){index++;rewardTing();hinted=false;elapsed=0;while(skyLit.size<
  if(index===13){skyLit=new Set([0,1,2,3,4,5]);cosmicFinishTime=performance.now();cosmicPortalReady=false;phase='done';clearInput();update('All 13 stars recovered! Welcome to Capricorn.');return}
  if(index===checkpoints[station+1]){station++;phase='station';cosmicMode='hub';cosmicHearts=3;clearInput();update('Checkpoint reached! '+index+'/13 stars saved. Board the next train.');return}
  phase='waiting';delay=580;update('Star recovered! '+index+'/13. Next junction ahead.')}
-cosmicRetry=function(){if(phase==='done')return;index=checkpoints[station];skyLit=new Set(Array.from({length:station},(_,i)=>i));skyEdges=new Set();for(const [a,b] of skyLinks)if(a<index&&b<index)skyEdges.add(Math.min(a,b)+':'+Math.max(a,b));cosmicHearts=3;cosmicFailed=false;phase='station';cosmicMode='hub';lane=1;trainX=480;elapsed=delay=0;hinted=false;clearInput();update('Station restarted. Earlier stars are safe. Board when ready.')};
-skyHint=function(){if(state!=='constellation'||phase!=='running'||!skyHints||hinted)return;skyHints--;hinted=true;update('This junction only: choose the '+laneNames[route[index].star]+' track.')};
+cosmicRetry=function(){if(phase==='done')return;index=checkpoints[station];skyLit=new Set(Array.from({length:station},(_,i)=>i));skyEdges=new Set();for(const [a,b] of skyLinks)if(a<index&&b<index)skyEdges.add(Math.min(a,b)+':'+Math.max(a,b));cosmicHearts=3;cosmicFailed=false;phase='station';cosmicMode='hub';lane=1;trainX=480;elapsed=delay=0;hinted=false;hazardPassed=false;clearInput();update('Station restarted. Earlier stars are safe. Board when ready.')};
+skyHint=function(){if(state!=='constellation'||phase!=='running'||!skyHints||hinted)return;skyHints--;hinted=true;update(route[index].early!=null&&!hazardPassed?'This junction: dodge '+laneNames[route[index].early]+', then return to '+laneNames[route[index].star]+'.':'This junction only: choose the '+laneNames[route[index].star]+' track.')};
 cosmicTick=function(dt,now){if(state!=='constellation')return;if(phase==='done'){if(!cosmicPortalReady&&now-cosmicFinishTime>2200){cosmicPortalReady=true;uiKey='';sync()}return}if(document.hidden)return;const ms=dt*16.667;trainX+=(lx(lane)-trainX)*Math.min(1,dt*.25);
- if(phase==='waiting'){delay-=ms;if(delay<=0){phase='running';elapsed=0;hinted=false;update('Watch for the next golden star!')}return}if(phase!=='running')return;elapsed+=ms;if(elapsed>=length()){if(lane===route[index].star)accept();else cosmicDamage(lane===route[index].blocked?'Wrong track — meteor barrier!':'The star passed you!')}};
+ if(phase==='waiting'){delay-=ms;if(delay<=0){phase='running';elapsed=0;hinted=false;hazardPassed=false;update(junctionMessage())}return}if(phase!=='running')return;elapsed+=ms;const p=route[index];if(p.early!=null&&!hazardPassed&&elapsed>=length()*hazardAt){if(lane===p.early){cosmicDamage('Meteor collision!');return}hazardPassed=true;rewardTing();update('Meteor clear! Now switch to the golden star.')}if(elapsed>=length()){if(lane===route[index].star)accept();else cosmicDamage(lane===route[index].blocked?'Wrong track — meteor barrier!':'The star passed you!')}};
 function planet(x,y,r,c,d){circle(d,x,y,r+6);circle(c,x,y,r);rect(d,x-r+8,y-12,r*2-16,11);rect(d,x-r+18,y+20,r*2-36,8);circle('rgba(255,255,255,.11)',x-r*.28,y-r*.25,r*.42)}
 function sky(now){rect('#1a1e38',0,0,960,640);for(let k=0;k<85;k++){let x=(k*127+91)%960,y=(k*173+Math.floor(now*.018)*(1+k%2))%540+92;rect(k%7===0?'#e8cfa5':'#62617f',x,y,k%7===0?4:2,k%7===0?4:2)}planet(104,210,61,'#a39ac9','#5f648a');planet(845,290,69,'#d8a88f','#985e73');g.save();g.translate(845,290);g.rotate(-.32);g.strokeStyle='#e0bd95';g.lineWidth=6;g.beginPath();g.ellipse(0,0,105,22,0,0,Math.PI*2);g.stroke();g.restore();for(let k=0;k<8;k++)rect('#393653',k*149,540+(k%3)*12,105,90)}
 function train(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);
@@ -37,12 +39,15 @@ function hud(){rect('#26223b',0,0,960,92);rect('#7d6380',0,89,960,3);text('STARL
 drawCosmicWorld=function(now){sky(now);spaceCamX=1240;spaceCamY=1140;
  if(phase==='station'){rect('#302c48',40,302,880,250);outline('#a78c9f',40,302,880,250,4);rect('#d8aa7d',40,302,880,13);for(let n=0;n<3;n++){rect('#5f526d',72+n*305,330,205,80);centerAt(['MOONLIGHT','SATURN','CAPRICORN'][n],174+n*305,353,n===station?'#ffe6b4':'#a9a2b9',19);centerAt(n<station?'COMPLETE':n===station?'DEPARTING':'NEXT STOP',174+n*305,380,'#e7d5c5',13)}center(stations[station],120,'#ffe3a6',30,true);center('A ticket to the birthday sky',161,'#dac9e0',17);train(480,472,1.1);rect('#e6bd8c',318,543,324,36);center('BOARD TRAIN [E]',550,'#3b3045',19,true);
  }else{for(let n=0;n<3;n++)track(n,(now*.00055)%1);line('#ffe2a3',160,475,800,475,5);
- const p=route[Math.min(index,12)],t=phase==='running'?clamp(elapsed/length(),0,1):0,py=170+305*t,scale=.6+.65*t;for(let n=0;n<3;n++){const xx=480+(n-1)*(72+158*t);sign(xx,py,n===p.star?'star':n===p.blocked?'meteor':'empty',scale);if(hinted&&n===p.star)outline('#ffe7b1',xx-36*scale,py-36*scale,72*scale,72*scale,3)}
+ const p=route[Math.min(index,12)],t=phase==='running'?clamp(elapsed/length(),0,1):0,early=p.early!=null&&!hazardPassed;
+ const starT=p.early==null?t:Math.max(0,(t-hazardAt)/(1-hazardAt)),py=170+305*starT,scale=.6+.65*starT;
+ for(let n=0;n<3;n++){const xx=480+(n-1)*(72+158*starT);sign(xx,py,n===p.star?'star':n===p.blocked?'meteor':'empty',scale);if(hinted&&n===p.star)outline('#ffe7b1',xx-36*scale,py-36*scale,72*scale,72*scale,3)}
+ if(early){const m=clamp(t/hazardAt,0,1),xx=480+(p.early-1)*(72+158*m);sign(xx,215+260*m,'meteor',.85+.55*m);if(phase==='running'){rect('#593b57',290,150,380,34);center('DODGE METEOR FIRST!',157,'#ffd0c0',18,true)}}
  for(let n=0;n<3;n++){rect(n===lane?'#82718e':'#433d59',lx(n)-91,597,182,32);centerAt(laneNames[n],lx(n),603,n===lane?'#ffe5aa':'#cfbdd7',17)}train(trainX,527,1);if(phase==='waiting'||phase==='failed'){rect('#302641',235,248,490,80);outline('#e6be93',235,248,490,80,3);center(phase==='failed'?'STATION RETRY':'NEXT JUNCTION',274,'#ffe3aa',25,true)}}
  hud();if(phase==='running'){rect('#46415f',275,105,410,13);rect('#e6b77e',275,105,410*Math.max(0,1-elapsed/length()),13);center('JUNCTION '+(index+1)+'/13',127,'#e6d3e1',16,true)}
 };
 skyControls=function(panel,el,button,group,next){
  if(skyLit.size===6){el('h2','Arrived at Capricorn!');el('p','The Starlight Express restored all 13 stars. Your birthday party awaits.');if(cosmicPortalReady)next('STEP THROUGH THE PORTAL',finishSky);return}
- el('h2','Chapter 4 • The Starlight Express');el('p',phase==='station'?'Board train 0113. Switch onto the golden star track before it reaches the train. Avoid the red meteor barriers.':'Choose LEFT, MIDDLE or RIGHT. Match the golden star at the arrival line; a missed star costs one heart.');el('p',skyMessage);el('p','Stars '+index+'/13 • Hearts '+cosmicHearts+'/3 • '+skyHints+' hints left');if(!cosmicFailed&&phase!=='station')next('RESTART THIS STATION',cosmicRetry)
+ el('h2','Chapter 4 • The Starlight Express');el('p',phase==='station'?'Board train 0113. Switch onto the golden star track before it reaches the train. Avoid the red meteor barriers. Later junctions require two quick switches.':'Choose LEFT, MIDDLE or RIGHT. Match the golden star at the arrival line. From Saturn, dodge an early meteor before returning for the star. A collision or missed star costs one heart.');el('p',skyMessage);el('p','Stars '+index+'/13 • Hearts '+cosmicHearts+'/3 • '+skyHints+' hints left');if(!cosmicFailed&&phase!=='station')next('RESTART THIS STATION',cosmicRetry)
 };
 })();
