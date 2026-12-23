@@ -36,10 +36,37 @@ function cakeArt(x,y,s,lit,editing=false,now=0){
  for(let i=0;i<9;i++){rect(frosting[recipe.frost],-114+i*25,-81,15,14+(i%2)*8);rect('#fff1dc',-112+i*25,-81,3,6)}
  rect('#9c6174',-90,-46,180,28);rect('#fff1cc',-87,-43,174,22);
  centerAt(messages[recipe.message],0,-39,'#684354',12);
- for(let i=0;i<3;i++){let a=-48+i*48;rect('#6c4356',a-1,-160,9,43);rect(candles[recipe.candle],a,-159,7,39);for(let j=0;j<3;j++)rect('#fff1d7',a,-151+j*10,7,3);rect('#554050',a+2,-164,3,5);if(lit){rect('#f3a24d',a-3,-177,13,13);rect('#ffe89a',a,-181,7,12)}}
+ // Two birthday number candles, sharing the selected candle color.
+ const numbers=[['00100','01100','00100','00100','00100','00100','01110'],['01110','11011','11011','01110','11011','11011','01110']];
+ numbers.forEach((rows,i)=>{
+  const a=-32+i*39,b=-164,unit=5,mid=a+12;
+  rect('#6c4356',mid-3,-131,7,26);rect(candles[recipe.candle],mid-2,-130,5,25);
+  rows.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='1')rect('#6c4356',a+c*unit-1,b+r*unit-1,unit+2,unit+2)}));
+  rows.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='1'){rect(candles[recipe.candle],a+c*unit,b+r*unit,unit,unit);if(r===0)rect('#fff1d7',a+c*unit,b+r*unit,unit,1)}}));
+  rect('#554050',mid-1,b-5,3,5);
+  if(lit){rect('#e9984d',mid-6,b-16,13,11);rect('#ffe89a',mid-3,b-20,7,13)}
+ });
  for(let i=0;i<5;i++){let a=-96+i*48;const t=recipe.slots[i];if(t!==null)topping(t,a,-110);else if(editing){outline('#a56e80',a-15,-126,30,29,1);centerAt('+',a,-120,'#85536a',15)}if(editing&&flash===i&&now<flashUntil){starShape(a-17,-138,2,'#ffe4a3');starShape(a+17,-135,2,'#ffe4a3')}}
  g.restore();
 }
+// Festive pixel scenery on both sides of the stage, leaving the cast and Capricorn clear.
+window.drawBirthdayPartyDecor=function(now){
+ const bright=['#e8a5b9','#f7cc83','#a9d8cf','#c7a9e8'];
+ // Garland below the birthday heading, clear of the constellation.
+ line('#e1bb9c',32,82,284,112,2);line('#e1bb9c',284,112,560,80,2);
+ for(let i=0;i<10;i++){const a=46+i*52,b=a<284?82+(a-32)*30/252:112-(a-284)*32/276;polygon(bright[i%4],[[a,b],[a+28,b+3],[a+14,b+25]]);rect('#fff0d8',a+2,b+1,4,4)}
+ function balloon(x,y,c,s=1){
+  const r=(color,a,b,w,h)=>rect(color,x+a*s,y+b*s,w*s,h*s);
+  r('#3d2c4c',-9,-2,18,3);r('#3d2c4c',-15,3,30,28);r('#3d2c4c',-9,31,18,7);
+  r(c,-8,0,16,4);r(c,-12,4,24,5);r(c,-14,9,28,18);r(c,-10,27,20,7);r(c,-5,34,10,3);
+  r('#fff0da',-8,6,4,9);r('#fff0da',-5,4,4,3);r(c,-3,38,6,4);
+  line('#e7ccbb',x,y+42*s,x-3*s,y+58*s,1);line('#e7ccbb',x-3*s,y+58*s,x+2*s,y+72*s,1);
+ }
+ [[38,158,0,1.2],[75,211,1,1],[35,256,2,.95],[925,157,1,1.2],[890,210,3,1],[930,260,0,.95]].forEach(([x,y,i,s],j)=>balloon(x,y+Math.round(Math.sin(now/600+j)*3),bright[i],s));
+ function gift(x,y,c,ribbon){rect('#3c2b4b',x-2,y-2,44,38);rect(c,x,y,40,34);rect(ribbon,x+17,y,6,34);rect(ribbon,x,y+11,40,5);rect(ribbon,x+8,y-7,10,7);rect(ribbon,x+23,y-7,10,7);rect('#fff0d8',x+17,y-5,6,5)}
+ gift(30,370,bright[0],bright[1]);gift(65,381,bright[2],bright[3]);gift(890,370,bright[3],bright[1]);gift(855,382,bright[1],bright[0]);
+ [[102,150],[215,138],[340,145],[561,147],[860,141],[79,320],[881,325]].forEach(([a,b],i)=>starShape(a,b,2,bright[i%4]));
+};
 drawCake=function(x,y,s=1,lit=true){if(recipe.done&&(state==='stage'||state==='end'))return cakeArt(x,y,s*1.14,lit);return oldCake(x,y,s,lit)};
 drawChapter=function(now){if(state!=='bakery')return oldDraw(now);
  backdrop('THE MIDNIGHT BAKERY','CHAPTER 5  •  Make a birthday cake');
