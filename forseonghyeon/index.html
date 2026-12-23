@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Seonghyeon • Birthday Quest</title><meta name="game-build" content="birthday-final-20261223-hide-badges-bakery-v21"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Seonghyeon • Birthday Quest</title><meta name="game-build" content="birthday-final-20261223-pixel-passport-kitchen-v22"><style>
 *{box-sizing:border-box}body{margin:0;background:#281e30;color:#ffebd3;font-family:monospace;display:flex;flex-direction:column;align-items:center;min-height:100dvh;padding:12px}main{width:min(960px,100%)}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border:3px solid #bd956e;border-radius:6px;touch-action:none}button{background:#e6b780;color:#392939;border:0;border-bottom:4px solid #996b59;border-radius:7px;padding:12px;font:700 15px monospace;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.4}.controls{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;flex-wrap:wrap}.dpad{display:grid;grid-template-columns:repeat(3,52px);gap:5px}.dpad button{height:48px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.dpad button.is-held{transform:translateY(2px);background:#f4cd9a}.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;flex:1}.hidden{display:none!important}#status{font-size:14px;line-height:1.4;min-height:22px;text-align:center}#codebox{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}input{font:24px monospace;width:115px;text-align:center;background:#fff0db;color:#372836;border:2px solid #b78d71;border-radius:6px}header{gap:8px;flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:1px;padding:8px 0} header #soundToggle,header #musicPlay{font-size:11px;padding:5px 8px;min-height:32px;}footer{font-size:11px;color:#c8adab;text-align:center;padding-top:8px}@media(max-width:600px){body{padding:6px}.dpad{grid-template-columns:repeat(3,47px)}button{padding:10px;font-size:13px}.controls{gap:4px}.actions{flex-basis:120px}#status{font-size:13px}}
 #chapter{margin:8px 0 0;border:2px solid #bd956e;background:#3b2b43;padding:12px;border-radius:7px;text-align:center;line-height:1.5}#chapter h2{font-size:18px;margin:0 0 6px;color:#ffda9e}#chapter p{margin:5px 0 10px}#chapter .choices{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}#chapter button[aria-pressed=true]{outline:3px solid #ffdf90;background:#fff0c8}#chapter .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:420px;margin:8px auto}#chapter .tile{aspect-ratio:1.5;padding:0;border:2px solid #9e795e;border-radius:3px;background-repeat:no-repeat;image-rendering:pixelated;min-width:0}#chapter .tile[aria-pressed=true]{border-color:white;outline:3px solid #f7c566}#chapter .progress{color:#ffe2a3;font-size:13px}#chapter button{min-height:44px}#chapter .note{min-width:72px}.chapter-music .note{font-size:18px}#chapter .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:600px){#chapter{padding:9px}#chapter p{font-size:13px}#chapter h2{font-size:16px}} 
 #chapter .letter-form{display:grid;gap:8px;max-width:580px;margin:10px auto;text-align:left}#chapter .letter-form textarea,#chapter .letter-form input{width:100%;padding:12px;font:16px/1.5 monospace;color:#392939;background:#fff1d8;border:2px solid #be9274;border-radius:7px;text-align:left}#chapter .letter-form textarea{min-height:112px;resize:vertical;touch-action:pan-y}#chapter .letter-form label{color:#ffe2a3;font-size:13px}#chapter .letter-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:570px;margin:10px auto}#chapter .letter-slots button{min-width:0;font-size:12px;padding:8px 3px}#chapter .saved-wish{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff1d8;color:#392939;padding:12px;border-radius:6px;max-width:580px;margin:10px auto;text-align:left}.sky-keyboard{max-width:600px;margin:auto;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.sky-keyboard button{min-width:0;padding:5px;font-size:12px}#chapter .sky-keyboard button[aria-pressed=true]{background:#ffe39a}@media(max-width:480px){#chapter .letter-slots{grid-template-columns:repeat(2,1fr)}.sky-keyboard{grid-template-columns:repeat(7,1fr)}}
@@ -75,7 +75,7 @@ function randomizeMemories(){
 }
 function lockTitle(k){const [r,i]=k.split(',').map(Number);return 'LOCKED '+objects[r][i][0].toUpperCase()}
 function lockClue(k){if(hardMode())return 'Two clue scraps required • inspect the marked clues.';return loot[k][1]==='0113'?'Hint: Inspect the TV console in the living room.':'Hint: Inspect the mirror in the wardrobe.'}
-function reset(){questMode='story';questBakeMistakes=0;questBaked=false;questPerfectHits=0;stopAnimalAudio(true);randomizeMemories();manualMusicPreview=false;userPausedMusic=false;state='start';room=0;x=480;y=400;msg='';modal=reward=null;letterOpen=false;found.clear();inspected.clear();clearInput();hintsLeft=hintLimit();hintCursor=outfit=color=cake=choice=0;particles=[];resetChapters();uiKey='';sync()}
+function reset(){window.questPassportOpen=false;questMode='story';questBakeMistakes=0;questBaked=false;questPerfectHits=0;stopAnimalAudio(true);randomizeMemories();manualMusicPreview=false;userPausedMusic=false;state='start';room=0;x=480;y=400;msg='';modal=reward=null;letterOpen=false;found.clear();inspected.clear();clearInput();hintsLeft=hintLimit();hintCursor=outfit=color=cake=choice=0;particles=[];resetChapters();uiKey='';sync()}
 function distance(o){const [,a,b,w,h]=o;return Math.hypot(Math.max(a-x-30,0,x-a-w),Math.max(b-y-63,0,y-b-h))}
 function nearest(){let opts=objects[room].map((o,i)=>({i,d:distance(o),done:inspected.has(room+','+i)&&(!loot[room+','+i]||found.has(loot[room+','+i][0]))})).filter(o=>o.d<=90);opts.sort((a,b)=>Number(a.done)-Number(b.done)||a.d-b.d);return opts[0]?.i??null}
 function hint(){if(state!=='search'||modal||reward)return;const remaining=Object.keys(hints).filter(n=>!found.has(n));if(!remaining.length)msg='All memories found!';else if(!hintsLeft)msg='No hints remaining. Keep exploring!';else{const n=remaining[hintCursor++%remaining.length];hintsLeft--;msg=n+': '+hints[n]}sync()}
@@ -102,7 +102,7 @@ function enterRoom(target,nx,ny,axis){ // validate each entry position before sw
  const point=candidates.find(([a,b])=>overlap(a,b,target)===0);
  if(!point)return false;room=target;[x,y]=point;return true;
 }
-function canMove(){return (state==='search'&&!modal&&!reward)||state==='hunt'||(state==='constellation'&&skyLit.size<6&&!cosmicFailed)}
+function canMove(){return !window.questPassportOpen&&((state==='search'&&!modal&&!reward)||state==='hunt'||(state==='constellation'&&skyLit.size<6&&!cosmicFailed))}
 function step(dx,dy){if(state==='constellation'){spaceStep(dx,dy);return}if(state==='hunt'){huntStep(dx,dy);return}let nx=clamp(x+dx,20,910),ny=clamp(y+dy,35,570);
  if(clear(nx,y))x=nx;if(clear(x,ny))y=ny;
  // Match the actual visible doorway to the character's feet, with a small tolerance.
@@ -140,6 +140,7 @@ function pressDirection(source,id,d){if(!canMove()||source.has(id))return;if(sta
 }
 function releaseDirection(source,id){source.delete(id);refreshInput()}
 document.addEventListener('keydown',e=>{
+ if(window.questPassportOpen)return;
  if(e.target&&(['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)&&!(e.target===$('digits')&&modal))return;
  if(e.target===$('digits')&&modal){if(e.key==='Enter'){e.preventDefault();unlock()}else if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();cancel()}return}
  const d=map[e.code]||keyFallback[String(e.key).toLowerCase()];
@@ -166,8 +167,15 @@ for(const b of dirButtons){
  b.addEventListener('click',e=>{if(e.detail===0){pressDirection(heldPointers,'accessibility',d);releaseDirection(heldPointers,'accessibility')}});
 }
 $('digits').oninput=()=>{$('digits').value=$('digits').value.replace(/\D/g,'').slice(0,4)};$('unlock').onclick=unlock;$('cancel').onclick=cancel;
-canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect(),a=(e.clientX-r.left)*960/r.width,b=(e.clientY-r.top)*640/r.height;if(isChapter()){if(state==='mode'&&b>=160&&b<=490){chooseQuestMode(a<480?'story':'challenge')}else if(state==='prep'){window.prepTap(a,b)}else if(state==='bakery'){window.bakeryTap(a,b)}else if(state==='interlude'){window.continueBirthdayStory()}else if(state==='letters'){tapLetterWall(a,b)}else if(state==='constellation'){if(skyLit.size===6)finishSky();else if(a>754&&b<83)skyHint();else if(b>93)window.trainTap(a,b)}else if(state==='music'&&b>=135&&b<=560)rhythmTap(Math.round((a-225)/170));else if(state==='hunt'&&a>=555&&a<=700&&b>=7&&b<=43){huntHint()}else if(state==='hunt'&&b>111){if(chaseRunners.some(p=>!p.caught&&Math.hypot(p.x+16-a-hcx,p.y+30-b-hcy)<42))searchSpot()}return}if(state==='start'||state==='guide'||state==='end'){advance();return}if(state==='search'){if(reward){advance();return}if(modal)return;if(a>=598&&a<=718&&b>=8&&b<=44){hint();return}if(b<130)return;const [ox,oy]=offsets[room],px=a+cx-ox,py=b+cy-oy;const i=objects[room].findIndex(([,x,y,w,h])=>px>=x&&px<=x+w&&py>=y&&py<=y+h);if(i>=0)inspect(i);else if(found.size===9&&b>130)msg='Press NEXT CHAPTER to continue.'}});
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect(),a=(e.clientX-r.left)*960/r.width,b=(e.clientY-r.top)*640/r.height;if(isChapter()){if(state==='mode'&&b>=160&&b<=490){chooseQuestMode(a<480?'story':'challenge')}else if(state==='prep'||state==='bakery'){return}else if(state==='interlude'){window.continueBirthdayStory()}else if(state==='letters'){tapLetterWall(a,b)}else if(state==='constellation'){if(skyLit.size===6)finishSky();else if(a>754&&b<83)skyHint();else if(b>93)window.trainTap(a,b)}else if(state==='music'&&b>=135&&b<=560)rhythmTap(Math.round((a-225)/170));else if(state==='hunt'&&a>=555&&a<=700&&b>=7&&b<=43){huntHint()}else if(state==='hunt'&&b>111){if(chaseRunners.some(p=>!p.caught&&Math.hypot(p.x+16-a-hcx,p.y+30-b-hcy)<42))searchSpot()}return}if(state==='start'||state==='guide'||state==='end'){advance();return}if(state==='search'){if(reward){advance();return}if(modal)return;if(a>=598&&a<=718&&b>=8&&b<=44){hint();return}if(b<130)return;const [ox,oy]=offsets[room],px=a+cx-ox,py=b+cy-oy;const i=objects[room].findIndex(([,x,y,w,h])=>px>=x&&px<=x+w&&py>=y&&py<=y+h);if(i>=0)inspect(i);else if(found.size===9&&b>130)msg='Press NEXT CHAPTER to continue.'}});
 
+let kitchenPointer=null;
+function kitchenPoint(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*640/r.height]}
+canvas.addEventListener('pointerdown',e=>{if(!['prep','bakery'].includes(state)||kitchenPointer!==null||window.questPassportOpen)return;e.preventDefault();kitchenPointer=e.pointerId;try{canvas.setPointerCapture(e.pointerId)}catch{};const [a,b]=kitchenPoint(e);(state==='prep'?window.prepGesture:window.bakeryGesture)('start',a,b)});
+canvas.addEventListener('pointermove',e=>{if(kitchenPointer!==e.pointerId||!['prep','bakery'].includes(state))return;e.preventDefault();const [a,b]=kitchenPoint(e);(state==='prep'?window.prepGesture:window.bakeryGesture)('move',a,b)});
+function endKitchen(e,cancel=false){if(kitchenPointer!==e.pointerId)return;kitchenPointer=null;const [a,b]=kitchenPoint(e);if(['prep','bakery'].includes(state))(state==='prep'?window.prepGesture:window.bakeryGesture)(cancel?'cancel':'end',a,b);try{canvas.releasePointerCapture(e.pointerId)}catch{}}
+canvas.addEventListener('pointerup',e=>endKitchen(e));canvas.addEventListener('pointercancel',e=>endKitchen(e,true));canvas.addEventListener('lostpointercapture',e=>endKitchen(e,true));
+function cancelKitchen(){if(kitchenPointer===null)return;const id=kitchenPointer;kitchenPointer=null;if(['prep','bakery'].includes(state))(state==='prep'?window.prepGesture:window.bakeryGesture)('cancel',0,0);try{canvas.releasePointerCapture(id)}catch{}}window.addEventListener('blur',cancelKitchen);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelKitchen()});
 canvas.addEventListener('pointermove',e=>{if(state==='constellation')return;if(state==='stars'&&(e.buttons||e.pointerType==='touch')){const r=canvas.getBoundingClientRect();chooseLane(Math.round(((e.clientX-r.left)*960/r.width-75)/135));}});
 
 let storyStarted=0;
@@ -292,11 +300,11 @@ function pickChasePath(p,flee=false){
 function nearHidingFurniture(p){return hitems.some(([,a,b,w,h])=>Math.hypot(Math.max(a-p.x-16,0,p.x+16-a-w),Math.max(b-p.y-50,0,p.y+50-b-h))<55)}
 function chaseDistance(p){return Math.hypot(p.x-hx,p.y-hy)}
 function chaseSight(p){return clearChaseLine(hx,hy,p.x,p.y)}
-function chaseVisible(p){return p.caught||(!p.hidden&&chaseDistance(p)<(hardMode()?220:295)&&chaseSight(p))}
+function chaseVisible(p){return p.caught||(!p.hidden&&chaseRoom(p)===chaseRoom({x:hx,y:hy}))||(!p.hidden&&chaseDistance(p)<250&&chaseSight(p))}
 function resetChase(){
  chaseClock=chaseCooldown=0;chaseHintName='';chaseHintUntil=0;huntHintText='';huntHinted.clear();huntMessage='Four friends are hiding behind props. Search carefully!';
  membersFound.clear();seenSpots.clear();const graph=buildChaseGraph(),zones=shuffledSpots([0,1,2,3]);
- chaseRunners=chaseNames.map((name,i)=>{const eligible=graph.filter(q=>chaseRoom(q)===zones[i]&&Math.hypot(q.x-hx,q.y-hy)>220);const hiding=eligible.filter(nearHidingFurniture),pool=hiding.length?hiding:eligible;const n=pool[Math.floor(Math.random()*pool.length)]||graph[Math.floor(Math.random()*graph.length)];return {name,x:n.x,y:n.y,node:n,path:[],caught:false,escape:false,caughtAt:0,bob:Math.random()*8,hidden:true,hideUntil:chaseClock+1200+Math.random()*1200,nextHide:1800}});
+ chaseRunners=chaseNames.map((name,i)=>{const eligible=graph.filter(q=>chaseRoom(q)===zones[i]&&Math.hypot(q.x-hx,q.y-hy)>220);const hiding=eligible.filter(nearHidingFurniture),pool=hiding.length?hiding:eligible;const n=pool[Math.floor(Math.random()*pool.length)]||graph[Math.floor(Math.random()*graph.length)];return {name,x:n.x,y:n.y,node:n,path:[],caught:false,escape:false,caughtAt:0,bob:Math.random()*8,hidden:true,hideUntil:chaseClock+360+Math.random()*300,nextHide:750,alertUntil:0,burstUntil:0}});
 }
 function huntHint(){if(state!=='hunt'||membersFound.size===4||huntHintsLeft<=0)return;const missing=chaseRunners.filter(p=>!p.caught);const fresh=missing.filter(p=>!huntHinted.has(p.name));const p=(fresh.length?fresh:missing)[0];huntHinted.add(p.name);huntHintsLeft--;chaseHintName=p.name;chaseHintUntil=chaseClock+600;huntMessage='Tracking '+p.name+' for 10 seconds!';sync()}
 function searchSpot(){
@@ -311,27 +319,39 @@ function updateChase(dt){
  if(chaseHintName&&chaseClock>=chaseHintUntil)chaseHintName='';
  searchSpot();
  for(const p of chaseRunners){if(p.caught)continue;
-  if(p.hidden){if(chaseClock<p.hideUntil&&!(chaseDistance(p)<(hardMode()?105:130)&&chaseSight(p)))continue;p.hidden=false;p.nextHide=chaseClock+300+Math.random()*240;pickChasePath(p,chaseDistance(p)<160)}
-  if(turtleShell(p))continue;const flee=Math.hypot(p.x-hx,p.y-hy)<(hardMode()&&p.name==='Martin'?330:210);
+  if(p.hidden){const spotted=chaseDistance(p)<(hardMode()?185:165)&&chaseSight(p);if(chaseClock<p.hideUntil&&!spotted)continue;p.hidden=false;p.alertUntil=chaseClock+85;p.burstUntil=chaseClock+240;p.nextHide=chaseClock+500+Math.random()*300;pickChasePath(p,spotted);if(spotted){huntMessage=p.name+' spotted! Chase quickly!';rewardTing();sync()}}
+  if(chaseDistance(p)<185&&chaseSight(p)&&!p.escape&&p.path.length&&Math.hypot(p.x-p.node.x,p.y-p.node.y)<3)pickChasePath(p,true);
+  if(turtleShell(p))continue;const flee=Math.hypot(p.x-hx,p.y-hy)<(hardMode()&&p.name==='Martin'?330:255);
   if(!p.path.length)pickChasePath(p,flee);
-  let boost=hardMode()?(p.name==='James'&&(chaseClock+50)%240<70?1.32:p.name==='Keonho'&&chaseClock%310<85?1.5:1.10):1;let remaining=chaseSpeeds[p.name]*(flee?1.08:1)*boost*dt;
-  while(remaining>0&&p.path.length){const q=p.path[0],d=Math.hypot(q.x-p.x,q.y-p.y);if(d<=remaining){p.x=q.x;p.y=q.y;p.node=q;p.path.shift();remaining-=d;if(flee&&!p.escape)pickChasePath(p,true);else if(!p.path.length){if(!flee&&chaseClock>=p.nextHide&&nearHidingFurniture(p)){p.hidden=true;p.hideUntil=chaseClock+600+Math.random()*600;remaining=0}else pickChasePath(p,flee)}}else{p.x+=(q.x-p.x)*remaining/d;p.y+=(q.y-p.y)*remaining/d;remaining=0}}
+  let boost=(p.name==='James'&&(chaseClock+50)%240<95?1.4:p.name==='Keonho'&&chaseClock%250<70?1.58:p.name==='Martin'?1.20:1.14)*(hardMode()?1.07:1)*(chaseClock<p.burstUntil?1.13:1);let remaining=chaseSpeeds[p.name]*(flee?1.08:1)*boost*dt;
+  while(remaining>0&&p.path.length){const q=p.path[0],d=Math.hypot(q.x-p.x,q.y-p.y);if(d<=remaining){p.x=q.x;p.y=q.y;p.node=q;p.path.shift();remaining-=d;if(flee&&!p.escape)pickChasePath(p,true);else if(!p.path.length){if(!flee&&chaseClock>=p.nextHide&&nearHidingFurniture(p)){p.hidden=true;p.hideUntil=chaseClock+280+Math.random()*220;remaining=0}else pickChasePath(p,flee)}}else{p.x+=(q.x-p.x)*remaining/d;p.y+=(q.y-p.y)*remaining/d;remaining=0}}
  }
  searchSpot()
 }
 function drawHunt(){if(!huntMap){huntMap=document.createElement('canvas');huntMap.width=1920;huntMap.height=1280;g=huntMap.getContext('2d');offsets.forEach(([a,b],i)=>{rect(hfloor[i],a,b,960,640);for(let k=0;k<960;k+=48)line('rgba(65,45,65,.15)',a+k,b,a+k,b+640);rect('#e8d6d1',a,b,960,50);rect('#6b5369',a+110,b+65,135,36);rect('#c7dce0',a+117,b+70,121,24);rect('#6b5369',a+690,b+65,135,36);rect('#c7dce0',a+697,b+70,121,24);rect('#d6b5a2',a+300,b+245,290,155);outline('#876d83',a+300,b+245,290,155,5);text(hrooms[i],a+32,b+108,'#3f3046',29,true)});hitems.forEach(furniture);for(const [a,b,w,h] of hwalls){rect('#4d3c55',a,b,w,h);rect('#92778d',a+4,b+4,w-8,h-8)}g=screen}hcx=clamp(hx-465,0,960);hcy=clamp(hy-280,-115,640);g.drawImage(huntMap,-hcx,-hcy);g.save();g.translate(-hcx,-hcy);for(const p of chaseRunners){
+ if(p.hidden&&chaseRoom(p)===chaseRoom({x:hx,y:hy})){
+   const wig=Math.round(Math.sin(chaseClock*.15+p.bob)*3),xx=p.x,yy=p.y+wig;
+   // Show a recognizable sliver of each costume, without drawing its name or whole sprite.
+   if(p.name==='James'){rect('#8b859b',xx+4,yy+10,9,15);rect('#8b859b',xx+22,yy+10,9,15);rect('#edb8b6',xx+6,yy+12,4,8);rect('#edb8b6',xx+24,yy+12,4,8);rect('#8b859b',xx+31,yy+33,6,15)}
+   if(p.name==='Juhoon'){rect('#2d6441',xx+5,yy+38,30,18);rect('#78a95d',xx+9,yy+33,22,17);rect('#b8d482',xx+14,yy+36,12,10)}
+   if(p.name==='Martin'){rect('#975b31',xx+4,yy+8,4,11);rect('#975b31',xx+24,yy+8,4,11);rect('#e7b14b',xx+2,yy+17,30,13);rect('#975b31',xx+9,yy+23,7,5)}
+   if(p.name==='Keonho'){rect('#99aaba',xx+4,yy+34,28,13);rect('#e9f1f3',xx+9,yy+37,18,9);rect('#45313d',xx+21,yy+38,4,4)}
+   if((chaseClock+Math.floor(p.bob*15))%100<35){line('#ffe7b0',xx-9,yy+24,xx-17,yy+20,3);line('#ffe7b0',xx+43,yy+24,xx+49,yy+20,3)}
+   if(p.name!==chaseHintName)continue;
+ }
  if(!chaseVisible(p)){
    if(!p.caught&&p.name===chaseHintName){rect('#6f536f',p.x-3,p.y+12,40,35);outline('#ffe196',p.x-3,p.y+12,40,35,2);text('?',p.x+10,p.y+15,'#ffe196',23,true)}
    else if(p.hidden&&chaseDistance(p)<160&&chaseSight(p)){rect('#e2b78c',p.x+9,p.y+54,6,4);rect('#e2b78c',p.x+21,p.y+62,6,4)}
    continue;
  }
- const bob=p.caught?0:Math.sin(chaseClock*.32+p.bob)*2.5;
+ if(!p.caught&&chaseClock<p.alertUntil){rect('#fff0b7',p.x+12,p.y-25,16,19);text('!',p.x+16,p.y-25,'#ad5b50',17,true)}
+ const bob=p.caught?0:Math.sin(chaseClock*.42+p.bob)*3.5; if(!p.caught&&p.escape){rect('#e6c6a4',p.x-8,p.y+57,6,3);rect('#e6c6a4',p.x-15,p.y+62,4,3)}
  circle('rgba(56,39,58,.22)',p.x+16,p.y+60,14);
  if(p.name===chaseHintName&&!p.caught)outline('#ffe196',p.x-11,p.y-16,55,82,3);
  if(turtleShell(p)){rect('#385e46',p.x+2,p.y+35,33,24);rect('#78a95d',p.x+6,p.y+30,25,24);rect('#b8d482',p.x+12,p.y+34,13,12)}else animal(p.x,p.y+bob,p.name,2.6);
- if(p.caught||chaseDistance(p)<115||p.name===chaseHintName)text(turtleShell(p)?'Shell!':p.caught?'♥ '+p.name:p.name,p.x-7,p.y-21,p.caught?'#fff1ac':'#382940',15,true);
+ if(p.caught||chaseDistance(p)<160||p.name===chaseHintName)text(turtleShell(p)?'Shell!':p.caught?'♥ '+p.name:p.name,p.x-7,p.y-21,p.caught?'#fff1ac':'#382940',15,true);
  if(p.caught&&chaseClock-p.caughtAt<70){const age=chaseClock-p.caughtAt;for(let i=0;i<5;i++){const ang=i*Math.PI*2/5;circle('#ffe196',p.x+15+Math.cos(ang)*(12+age*.6),p.y+18+Math.sin(ang)*(12+age*.6)-age*.25,3)}text(chaseCalls[p.name],p.x-12,p.y-42-age*.3,'#fff1ac',17,true)}
- }animal(hx,hy,'Seonghyeon',2.6);g.restore();rect('#382940',0,0,960,111);text('BACKSTAGE TAG!',24,12,'#ffe3aa',26,true);text('Friends '+membersFound.size+'/4',736,15,'#fff1dc',20,true);rect(huntHintsLeft?'#6f536f':'#5b5260',555,7,145,36);outline('#d7b18a',555,7,145,36,2);circle('#ffe3aa',573,20,8);circle('#6f536f',573,20,5);line('#ffe3aa',580,27,588,34,3);text(huntHintsLeft+'/'+hintLimit(),603,15,'#ffe3aa',18,true);text(hrooms[(hy>=640?2:0)+(hx>=960?1:0)],25,48,'#fff1dc',18);text(membersFound.size===4?'All friends caught!':'Search behind props • Follow tiny footprints',25,78,'#ffe3aa',17);for(let i=0;i<4;i++){const xx=744+(i%2)*72,yy=48+Math.floor(i/2)*25;rect(i===((hy>=640?2:0)+(hx>=960?1:0))?'#e9b97f':'#8e7895',xx,yy,65,20)}if(chaseHintName){const p=chaseRunners.find(q=>q.name===chaseHintName&&!q.caught);if(p){rect('rgba(52,37,62,.96)',30,122,900,50);outline('#ffe3aa',30,122,900,50,2);center(p.name+' • '+hrooms[chaseRoom(p)]+' • '+Math.ceil((chaseHintUntil-chaseClock)/60)+'s',136,'#ffe3aa',19,true)}}}
+ }animal(hx,hy,'Seonghyeon',2.6);g.restore();rect('#382940',0,0,960,111);text('BACKSTAGE TAG!',24,12,'#ffe3aa',26,true);text('Friends '+membersFound.size+'/4',736,15,'#fff1dc',20,true);rect(huntHintsLeft?'#6f536f':'#5b5260',555,7,145,36);outline('#d7b18a',555,7,145,36,2);circle('#ffe3aa',573,20,8);circle('#6f536f',573,20,5);line('#ffe3aa',580,27,588,34,3);text(huntHintsLeft+'/'+hintLimit(),603,15,'#ffe3aa',18,true);text(hrooms[(hy>=640?2:0)+(hx>=960?1:0)],25,48,'#fff1dc',18);text(membersFound.size===4?'All friends caught!':'Look for ears, tails and shells • Chase when they run!',25,78,'#ffe3aa',17);for(let i=0;i<4;i++){const xx=744+(i%2)*72,yy=48+Math.floor(i/2)*25;rect(i===((hy>=640?2:0)+(hx>=960?1:0))?'#e9b97f':'#8e7895',xx,yy,65,20)}if(chaseHintName){const p=chaseRunners.find(q=>q.name===chaseHintName&&!q.caught);if(p){rect('rgba(52,37,62,.96)',30,122,900,50);outline('#ffe3aa',30,122,900,50,2);center(p.name+' • '+hrooms[chaseRoom(p)]+' • '+Math.ceil((chaseHintUntil-chaseClock)/60)+'s',136,'#ffe3aa',19,true)}}}
 
 function retryCurrentStage(){clearInput();if(state==='music'){stopTrack();resetRhythm();audioStatus='Ready • tap Test Sound';rhythmFeedback='Ready for another attempt!'}else if(state==='letters'){resetLetterChapter()}else if(state==='constellation'){cosmicRetry()}else if(state==='hunt'){stopAnimalAudio(true);hx=445;hy=410;seenSpots.clear();membersFound.clear();huntHintsLeft=hintLimit();huntHintCursor=0;huntHintText='';huntHinted.clear();resetChase()}else if(state==='search'){randomizeMemories();room=0;x=480;y=400;found.clear();inspected.clear();modal=reward=null;letterOpen=false;hintsLeft=hintLimit();hintCursor=0;msg='New hiding spots! Explore the furniture.'}else if(state==='stage'||state==='end'){state='stage';particles=[];msg='Martin: Tonight, the spotlight is yours!'}else if(state==='story'){storyIndex=0;storyStarted=performance.now()}else{reset();return}chapterKey='';uiKey='';sync()}
 
@@ -490,7 +510,7 @@ function skyControls(panel,el,button,group,next){if(skyLit.size===6){el('h2','Th
 
 function drawSkyKeepsake(){const pts=skyPoints.map(([x,y])=>[620+(x-150)*.43,78+(y-173)*.34]);for(const [a,b] of skyLinks)line('#b99cb9',...pts[a],...pts[b],1.5);for(const [x,y] of pts)starShape(x,y,2,'#ffe3aa')}
  
-let last=performance.now();function loop(now){const dt=Math.max(0,Math.min(4,(now-last)/16.667));movement(dt);cosmicTick(dt,now);updateChase(dt);tickRhythm(Math.max(0,Math.min(67,now-last)));last=now;draw(now);sync();requestAnimationFrame(loop)}reset();requestAnimationFrame(loop);
+let last=performance.now();function loop(now){const dt=Math.max(0,Math.min(4,(now-last)/16.667));if(!window.questPassportOpen){movement(dt);cosmicTick(dt,now);updateChase(dt);tickRhythm(Math.max(0,Math.min(67,now-last)))}last=now;draw(now);sync();requestAnimationFrame(loop)}reset();requestAnimationFrame(loop);
 </script><script>
 /* Original Chapter 4: the Starlight Express, train no. 0113. */
 (()=>{
@@ -599,17 +619,23 @@ const frostNames=['Peach','Lavender','Mint','Cream'], frosting=['#f4ab8c','#ceb4
 const toppings=['Strawberry','Star','Blueberry','Heart','Little fox'];
 const candleNames=['Gold','Pink','Blue'], candles=['#f3cf78','#ec9eb4','#a3cbe8'];
 const messages=['HAPPY BIRTHDAY','SEONGHYEON','0113'];
-const fresh=()=>({flavor:0,frost:0,slots:Array(5).fill(null),selected:1,candle:0,message:0,done:false});
-let recipe=fresh(),enterParty=null,flash=-1,flashUntil=0;
+const fresh=()=>({flavor:0,frost:0,slots:Array(5).fill(null),icing:Array(9).fill(false),selected:1,candle:0,message:0,done:false});
+let recipe=fresh(),enterParty=null,flash=-1,flashUntil=0,decorDrag=null;
 const oldDraw=drawChapter,oldSync=syncChapter,oldCake=drawCake,oldReset=resetChapters,oldRetry=retryCurrentStage;
 const count=()=>recipe.slots.filter(v=>v!==null).length;
 function update(){chapterKey='';sync()}
 function choose(key,value){if(state!=='bakery')return;const lists={flavor:flavors,frost:frostNames,selected:toppings,candle:candles,message:messages};if(!lists[key]||!Number.isInteger(value)||value<0||value>=lists[key].length)return;recipe[key]=value;update()}
 function place(i){if(state!=='bakery'||!Number.isInteger(i)||i<0||i>4)return;recipe.slots[i]=recipe.selected;flash=i;flashUntil=performance.now()+480;rewardTing();update()}
 function undo(){if(state!=='bakery')return;recipe.slots.fill(null);flash=-1;update()}
-function finish(){if(state!=='bakery'||count()!==5||!enterParty)return;recipe.done=true;rewardTing();clearInput();const go=enterParty;enterParty=null;go('stage');msg='Martin: Your cake looks wonderful! Time to make a wish.';sync()}
+function finish(){if(state!=='bakery'||count()!==5||!recipe.icing.every(Boolean)||!enterParty)return;recipe.done=true;rewardTing();clearInput();const go=enterParty;enterParty=null;go('stage');msg='Martin: Your cake looks wonderful! Time to make a wish.';sync()}
 window.startBirthdayBakery=function(go){recipe=fresh();enterParty=go;flash=-1;stopMusic();clearInput();state='bakery';chapterKey='';uiKey='';sync()};
-window.bakeryTap=function(x,y){if(state!=='bakery')return;for(let i=0;i<5;i++){const a=480+(-96+i*48)*2;if(Math.abs(x-a)<=46&&((y>=195&&y<=320)||(y>=490&&y<=535))){place(i);return}}};
+window.bakeryGesture=function(kind,x,y){if(state!=='bakery')return;
+ if(kind==='cancel'){decorDrag=null;return}
+ if(kind==='start'){if(y>=526&&y<=608){const i=Math.round((x-220)/130);if(i>=0&&i<5&&Math.abs(x-(220+i*130))<55)decorDrag={type:'topping',i,x,y,sx:x,sy:y}}
+ else if(y>=252&&y<=335&&x>=250&&x<=710)decorDrag={type:'icing',x,y};}
+ if(kind==='move'&&decorDrag){if(decorDrag.type==='icing'&&y>=250&&y<=335&&x>=250&&x<=710){const i=clamp(Math.floor((x-250)/51),0,8);if(!recipe.icing[i]){recipe.icing[i]=true;update()}}decorDrag.x=x;decorDrag.y=y}
+ if(kind==='end'&&decorDrag){const d=decorDrag;decorDrag=null;if(d.type==='topping'&&recipe.icing.every(Boolean)&&Math.hypot(x-d.sx,y-d.sy)>65&&y>=195&&y<=300){const i=Math.round((x-288)/96);if(i>=0&&i<5&&Math.abs(x-(288+i*96))<45){recipe.selected=d.i;place(i)}}}
+};
 resetChapters=function(){recipe=fresh();enterParty=null;flash=-1;return oldReset()};
 retryCurrentStage=function(){if(state==='bakery'){recipe=fresh();flash=-1;update();return}return oldRetry()};
 function topping(t,x,y){
@@ -623,9 +649,8 @@ function cakeArt(x,y,s,lit,editing=false,now=0){
  g.save();g.translate(x,y);g.scale(s,s);
  rect('#5b4057',-145,-3,290,13);rect('#fff1cc',-138,-10,276,10);rect('#c9a6b2',-122,10,244,5);
  rect('#674553',-120,-109,240,99);rect(sponges[recipe.flavor],-114,-103,228,91);
- rect('#fff2d2',-114,-56,228,8);rect(frosting[recipe.frost],-114,-105,228,25);
- rect('#fff1dc',-110,-105,220,5);
- for(let i=0;i<9;i++){rect(frosting[recipe.frost],-114+i*25,-81,15,14+(i%2)*8);rect('#fff1dc',-112+i*25,-81,3,6)}
+ rect('#fff2d2',-114,-56,228,8);
+ for(let i=0;i<9;i++){if(editing&&!recipe.icing[i]){rect('#ca9c76',-114+i*25,-105,25,25);outline('#986d62',-114+i*25,-105,25,25,1);continue}rect(frosting[recipe.frost],-114+i*25,-105,26,25);rect('#fff1dc',-112+i*25,-105,23,5);rect(frosting[recipe.frost],-114+i*25,-81,15,14+(i%2)*8);rect('#fff1dc',-112+i*25,-81,3,6)}
  rect('#9c6174',-90,-46,180,28);rect('#fff1cc',-87,-43,174,22);
  centerAt(messages[recipe.message],0,-39,'#684354',12);
  // Two birthday number candles, sharing the selected candle color.
@@ -668,8 +693,9 @@ drawChapter=function(now){if(state!=='bakery')return oldDraw(now);
  rect('#aa7b72',91,485,778,59);rect('#e9bd9b',91,474,778,20);
  animal(120,375,'Seonghyeon',4);animal(778,375,'Juhoon',4);
  cakeArt(480,465,2,false,true,now);
- for(let i=0;i<5;i++)centerAt(String(i+1),480+(-96+i*48)*2,500,'#fff1dc',16);
- center(count()+'/5 DECORATED  •  '+(count()===5?'READY FOR THE PARTY!':'CHOOSE A TOPPING, THEN TAP A SLOT'),568,'#ffe3aa',20,true);
+ center(recipe.icing.every(Boolean)?'DRAG TOPPINGS TO THE FIVE SPOTS':'SWIPE ACROSS THE TOP OF THE CAKE TO SPREAD FROSTING',500,'#ffe3aa',18,true);
+ for(let i=0;i<5;i++){const x=220+i*130;rect('#64495d',x-50,530,100,78);outline('#d8b08c',x-50,530,100,78,2);g.save();g.translate(x,557);g.scale(1.8,1.8);topping(i,0,0);g.restore();centerAt(toppings[i],x,587,'#fff1dc',13)}
+ if(decorDrag?.type==='topping'){g.save();g.translate(decorDrag.x,decorDrag.y);g.scale(2,2);topping(decorDrag.i,0,0);g.restore()}
 };
 syncChapter=function(){if(state!=='bakery')return oldSync();const key='bakery:'+JSON.stringify(recipe);if(chapterKey===key)return;chapterKey=key;const panel=$('chapter');panel.replaceChildren();panel.className='chapter-bakery';
  const add=(tag,t,parent=panel)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el};
@@ -677,61 +703,61 @@ syncChapter=function(){if(state!=='bakery')return oldSync();const key='bakery:'+
  const row=(title,values,key)=>{add('h3',title);const g=add('div','');g.className='choices';values.forEach((v,i)=>button(g,v,()=>choose(key,i),recipe[key]===i));return g};
  add('h2','Make the birthday cake');add('p','The stars have lit the party. Now give Seonghyeon a cake made by you!');
  row('1. Choose a cake flavor',flavors,'flavor');row('2. Spread the frosting',frostNames,'frost');
- row('3. Pick a topping',toppings,'selected');add('p','Tap any of the five spots on the cake, or use the numbered buttons. Mix and match! '+count()+'/5');
- const slots=add('div','');slots.className='choices';recipe.slots.forEach((v,i)=>{const b=button(slots,String(i+1)+': '+(v===null?'Empty':toppings[v]),()=>place(i));b.setAttribute('aria-label','Decorate spot '+(i+1))});
+ add('h3','3. Decorate by hand');add('p','Swipe over all nine frosting sections. Then drag five toppings from the tray onto the cake. Frosting '+recipe.icing.filter(Boolean).length+'/9 • Toppings '+count()+'/5');
  row('4. Choose candle colors',candleNames,'candle');row('5. Add a message',messages,'message');
- const end=add('div','');end.className='choices';button(end,'CLEAR TOPPINGS',undo,null,count()===0);button(end,'BRING CAKE TO THE PARTY',finish,null,count()!==5);
+ const end=add('div','');end.className='choices';button(end,'CLEAR TOPPINGS',undo,null,count()===0);button(end,'BRING CAKE TO THE PARTY',finish,null,count()!==5||!recipe.icing.every(Boolean));
 };
 })();
 
 </script><script>
-/* Challenge bakery: recipe, memory mixing, oven timing. */
+/* Interactive birthday bakery: drag, stir and control the oven. */
 (()=>{
 'use strict';
-let phase='ingredients',picked=[],mix=[],mixIndex=0,bakeStart=0,remainingGo=null,feedback='';
+let phase='ingredients',picked=[],remainingGo=null,feedback='',drag=null,artPositions=[],stirAngle=null,stirDirection=0,stirAmount=0,ovenStart=0,temp=0,lastOven=0,heat=0,ovenReady=false;
 const ingredients=['Flour','Egg','Milk','Salt','Lemon','Pepper'];
-const sequence=[0,2,1,2,0], labels=['LEFT','CENTER','RIGHT'];
 const oldBakery=window.startBirthdayBakery,oldDraw=drawChapter,oldSync=syncChapter,oldRetry=retryCurrentStage;
+const turns=()=>hardMode()?5:3;
 function update(t){feedback=t;chapterKey='';sync()}
-function init(){phase='ingredients';picked=[];mix=[];mixIndex=0;bakeStart=0;feedback='Tap the moving flour, egg and milk on the counter.'}
+function init(){phase='ingredients';picked=[];drag=null;stirAngle=null;stirDirection=0;stirAmount=0;ovenStart=0;heat=0;temp=0;ovenReady=false;feedback='Drag flour, egg and milk into the bowl.'}
 window.startBirthdayBakery=function(go){remainingGo=go;init();state='prep';uiKey='';update(feedback)};
-function ingredient(i){if(phase!=='ingredients')return;if(picked.includes(i))return;if(i>2){questBakeMistakes++;update('Not for this sponge! Try another ingredient.');return}picked.push(i);rewardTing();if(picked.length===3){phase='memorize';mix=Array.from({length:hardMode()?5:3},()=>Math.floor(Math.random()*3));update('Memorize the mixing pattern, then repeat it.')}else update('Ingredient added!')}
-function startMix(){if(phase!=='memorize')return;phase='mix';mixIndex=0;update('Repeat the mixing moves from memory.')}
-function stir(i){if(phase!=='mix')return;if(i!==mix[mixIndex]){questBakeMistakes++;phase='memorize';mixIndex=0;update('Mixing pattern missed — memorize it again.');return}mixIndex++;rewardTing();if(mixIndex===mix.length){phase='oven-ready';update('Sponge ready! Start the oven and stop in the green zone.')}else update('Mixed '+mixIndex+'/'+mix.length)}
-function bake(){if(phase!=='oven-ready')return;phase='oven';bakeStart=performance.now();update('Stop when the marker reaches the green band!')}
-function stop(){if(phase!=='oven')return;const p=((performance.now()-bakeStart)%2500)/2500;if(p>=(hardMode()?.56:.46)&&p<=(hardMode()?.83:.88)){questBaked=true;rewardTing();const go=remainingGo;remainingGo=null;oldBakery(go)}else{questBakeMistakes++;phase='oven-ready';update('Too early or too late! Try the oven again.')}} 
-retryCurrentStage=function(){if(state==='prep'){questBakeMistakes++;init();update('Try the recipe again.');return}return oldRetry()};
-const artPositions=[];
-function ingredientArt(i,x,y){rect('#694b59',x-27,y-33,54,66);
- if(i===0){rect('#f4dfbd',x-23,y-27,46,54);rect('#c4a780',x-23,y-27,46,8);centerAt('FLOUR',x,y-4,'#684555',11)}
- if(i===1){rect('#fff0cd',x-13,y-22,26,43);rect('#fff0cd',x-19,y-12,38,26);rect('#e8c899',x-13,y+14,26,8)}
- if(i===2){rect('#b8d9e2',x-19,y-26,38,53);rect('#fff4d9',x-19,y-26,38,9);centerAt('MILK',x,y-5,'#385775',11)}
- if(i===3){rect('#eee6db',x-14,y-21,28,46);rect('#b3a1a4',x-14,y-23,28,9);centerAt('SALT',x,y,'#56414c',10)}
- if(i===4){rect('#f6d66b',x-23,y-9,46,25);rect('#f6d66b',x-15,y-17,30,41);rect('#91ae6a',x+10,y-22,16,5)}
- if(i===5){rect('#967a87',x-14,y-25,28,50);rect('#5b4157',x-14,y-25,28,12);centerAt('PEP',x,y-2,'#fff0cd',11)}
+function addIngredient(i){if(picked.includes(i))return;if(i>2){questBakeMistakes++;update('Not in this recipe!');return;}picked.push(i);rewardTing();if(picked.length===3){phase='mix';update('Hold the spoon and stir around the bowl '+turns()+' full circles.')}else update(ingredients[i]+' added!')}
+function ingredientArt(i,x,y){rect('#694b59',x-30,y-35,60,70);
+ if(i===0){rect('#f4dfbd',x-25,y-29,50,58);rect('#c4a780',x-25,y-29,50,9);centerAt('FLOUR',x,y-4,'#684555',12)}
+ if(i===1){rect('#fff0cd',x-14,y-23,28,47);rect('#fff0cd',x-20,y-12,40,28);rect('#e8c899',x-14,y+14,28,9)}
+ if(i===2){rect('#b8d9e2',x-20,y-27,40,56);rect('#fff4d9',x-20,y-27,40,10);centerAt('MILK',x,y-5,'#385775',12)}
+ if(i===3){rect('#eee6db',x-15,y-23,30,49);rect('#b3a1a4',x-15,y-25,30,10);centerAt('SALT',x,y,'#56414c',11)}
+ if(i===4){rect('#f6d66b',x-24,y-10,48,28);rect('#f6d66b',x-16,y-18,32,44);rect('#91ae6a',x+10,y-23,17,5)}
+ if(i===5){rect('#967a87',x-15,y-26,30,52);rect('#5b4157',x-15,y-26,30,13);centerAt('PEP',x,y-2,'#fff0cd',11)}
 }
-window.prepTap=function(x,y){if(state!=='prep')return;
- if(phase==='ingredients'){for(const p of artPositions){if(Math.abs(x-p.x)<46&&Math.abs(y-p.y)<54){ingredient(p.i);return}}}
- else if(phase==='memorize'&&y>350)startMix();
- else if(phase==='mix'&&y>345&&y<470){const i=Math.round((x-340)/145);if(i>=0&&i<3)stir(i)}
- else if(phase==='oven-ready'&&y>220&&y<480)bake();else if(phase==='oven'&&y>220&&y<480)stop();
-};
-drawChapter=function(now){if(state!=='prep')return oldDraw(now);backdrop('THE MIDNIGHT BAKERY',hardMode()?'CHALLENGE • Make a sponge from scratch':'CHAPTER 5 • Bake a birthday sponge');
- rect('#d2a0a1',90,115,780,371);for(let i=0;i<12;i++)rect('#e6bcb1',95+i*64,120,30,365);
- rect('#805968',90,435,780,51);rect('#e6b992',90,424,780,15);animal(110,325,'Seonghyeon',3.5);
- center(phase==='ingredients'?'INGREDIENTS '+picked.length+'/3':phase==='memorize'?'MEMORIZE THE MIX':phase==='mix'?'MIX '+mixIndex+'/'+mix.length:'BAKE THE SPONGE',132,'#513547',24,true);
+function ovenTick(now){if(phase!=='oven')return;const dt=Math.min(100,Math.max(0,now-lastOven));lastOven=now;temp=clamp(temp+dt*(ovenReady?.023:-.000),0,100);if(!ovenReady)temp=Math.max(0,temp-dt*.014);const lo=hardMode()?58:48,hi=hardMode()?76:84;if(temp>=lo&&temp<=hi)heat+=dt;else if(temp>hi+8){questBakeMistakes++;heat=0;temp=0;ovenReady=false;update('Too hot! Let the oven cool and try again.')}if(heat>=(hardMode()?3500:2300)){phase='oven-done';ovenReady=false;update('Cake is golden! Drag it out of the oven onto the plate.');rewardTing()}}
+window.prepGesture=function(kind,x,y){if(state!=='prep')return;
+ if(kind==='cancel'){drag=null;stirAngle=null;ovenReady=false;return}
  if(phase==='ingredients'){
-  artPositions.length=0;for(let i=0;i<6;i++){if(picked.includes(i))continue;const x=245+(i%3)*220+Math.sin(now/(hardMode()?400:780)+i*1.9)*46,y=232+Math.floor(i/3)*106+Math.cos(now/450+i)*13;artPositions.push({i,x,y});ingredientArt(i,x,y);centerAt(ingredients[i],x,y+39,'#513547',15)}
-  rect('#805665',390,407,210,25);rect('#ffe0b8',400,397,190,24);rect('#f5c98e',425,419,140,12);centerAt('BOWL '+picked.length+'/3',495,398,'#513547',15);
- }else if(phase==='memorize'||phase==='mix'){
-  for(let i=0;i<mix.length;i++){const x=480-(mix.length-1)*49+i*98;rect('#f6dbb8',x-43,207,86,63);centerAt(phase==='memorize'?labels[mix[i]]:i<mixIndex?'✓':'?',x,228,'#513547',17)}
-  rect('#a4787e',350,281,260,64);rect('#ffe0b8',365,286,230,41);rect('#f2ba8c',380,310,200,27);
-  for(let i=0;i<3;i++){const x=340+i*145;rect('#fff0d4',x-60,358,120,60);outline('#875b6a',x-60,358,120,60,3);centerAt(phase==='memorize'?'READY':labels[i],x,378,'#513547',18)}
- }else{rect('#513b50',280,185,490,240);rect('#a97a81',293,197,464,85);rect('#e8c3a0',306,210,438,52);const lo=hardMode()?.56:.46,hi=hardMode()?.83:.88;rect('#97c5a0',306+438*lo,210,438*(hi-lo),52);if(phase==='oven'){const p=((now-bakeStart)%2500)/2500;rect('#513547',306+438*p-4,204,8,64)}rect('#382940',304,292,442,116);rect('#b98668',423,352,200,40);rect('#edc186',431,339,184,32);centerAt(phase==='oven'?'TAP TO STOP':'TAP TO START',525,304,'#fff0d5',19)}
- wrapped(feedback,505,820,20,'#ffe3aa')};
-syncChapter=function(){if(state!=='prep')return oldSync();const k='prep:'+JSON.stringify([phase,picked,mix,mixIndex,feedback]);if(chapterKey===k)return;chapterKey=k;const panel=$('chapter');panel.replaceChildren();panel.className='chapter-bakery';const el=(t,v)=>{const n=document.createElement(t);n.textContent=v;panel.append(n);return n};const row=el('div','');row.className='choices';const btn=(t,f,d=false)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;b.disabled=d;row.append(b)};el('h2','Bake the birthday sponge');el('p',feedback);el('p','Tap the kitchen objects directly, or use the controls below.');
- if(phase==='ingredients')ingredients.forEach((n,i)=>btn(n,()=>ingredient(i),picked.includes(i)));else if(phase==='memorize'){el('p',mix.map(i=>labels[i]).join(' → '));btn('READY TO MIX',startMix)}else if(phase==='mix')labels.forEach((n,i)=>btn(n,()=>stir(i)));else if(phase==='oven-ready')btn('START OVEN',bake);else btn('STOP OVEN',stop);
-};
+  if(kind==='start'){const p=artPositions.find(p=>!picked.includes(p.i)&&Math.abs(x-p.x)<43&&Math.abs(y-p.y)<48);if(p)drag={i:p.i,x,y,sx:x,sy:y}}
+  if(kind==='move'&&drag){drag.x=x;drag.y=y}
+  if(kind==='end'&&drag){const d=drag;drag=null;if(Math.hypot(x-d.sx,y-d.sy)>50&&x>=360&&x<=610&&y>=400&&y<=525)addIngredient(d.i)}
+ }else if(phase==='mix'){
+  const dx=x-480,dy=y-321,rad=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);
+  if(kind==='start'&&rad>65&&rad<200){stirAngle=angle;drag={x,y}}
+  if(kind==='move'&&drag){drag={x,y};if(rad<55||rad>205){stirAngle=null;return}if(stirAngle!==null){let d=Math.atan2(Math.sin(angle-stirAngle),Math.cos(angle-stirAngle));if(Math.abs(d)<1.8){if(!stirDirection&&Math.abs(d)>.02)stirDirection=Math.sign(d);stirAmount=Math.max(0,stirAmount+d*stirDirection);if(stirAmount>=turns()*Math.PI*2){phase='oven';drag=null;lastOven=performance.now();temp=0;heat=0;update('Hold the heat lever to warm the oven. Release it to cool. Keep the needle in green.');rewardTing()}}}stirAngle=angle}
+  if(kind==='end'){drag=null;stirAngle=null}
+ }else if(phase==='oven'){
+  if(kind==='start'&&x>=680&&x<=870&&y>=220&&y<=470){ovenReady=true;lastOven=performance.now()}
+  if(kind==='end')ovenReady=false;
+ }else if(phase==='oven-done'){
+  if(kind==='start'&&x>=240&&x<=590&&y>=245&&y<=420)drag={x,y,sx:x,sy:y};
+  if(kind==='move'&&drag){drag.x=x;drag.y=y}
+  if(kind==='end'&&drag){const d=drag;drag=null;if(Math.hypot(x-d.sx,y-d.sy)>80&&x>=620&&y>=350&&y<=545){questBaked=true;const go=remainingGo;remainingGo=null;rewardTing();oldBakery(go)}}
+ }};
+retryCurrentStage=function(){if(state==='prep'){questBakeMistakes++;init();update('Try the recipe again.');return}return oldRetry()};
+drawChapter=function(now){if(state!=='prep')return oldDraw(now);if(!window.questPassportOpen)ovenTick(now);else lastOven=now;backdrop('THE MIDNIGHT BAKERY','CHAPTER 5 • Bake a birthday sponge');
+ rect('#d2a0a1',75,115,810,440);for(let i=0;i<13;i++)rect('#e6bcb1',80+i*62,120,31,430);rect('#805968',75,510,810,45);rect('#e6b992',75,501,810,13);animal(97,410,'Seonghyeon',3);
+ center(phase==='ingredients'?'DRAG INGREDIENTS '+picked.length+'/3':phase==='mix'?'STIR '+Math.min(turns(),Math.floor(stirAmount/(Math.PI*2)))+'/'+turns():'BAKE THE SPONGE',140,'#513547',25,true);
+ if(phase==='ingredients'){artPositions=[];for(let i=0;i<6;i++){if(picked.includes(i))continue;const x=220+(i%3)*254,y=223+Math.floor(i/3)*105;artPositions.push({i,x,y});if(!drag||drag.i!==i){ingredientArt(i,x,y);centerAt(ingredients[i],x,y+42,'#513547',16)}}rect('#855767',350,418,260,78);rect('#ffe0b8',365,416,230,35);rect('#f1c78d',385,435,190,51);centerAt('DROP HERE',480,459,'#684555',18);if(drag)ingredientArt(drag.i,drag.x,drag.y)
+ }else if(phase==='mix'){circle('#805969',480,321,178);circle('#ffe0bc',480,321,164);circle('#dfad75',480,321,141);for(let i=0;i<24;i++){const a=i*Math.PI/12;line('#ac835e',480+Math.cos(a)*147,321+Math.sin(a)*147,480+Math.cos(a)*155,321+Math.sin(a)*155,3)}const a=stirAmount*(stirDirection||1);line('#8f5e50',480+Math.cos(a)*25,321+Math.sin(a)*25,480+Math.cos(a)*136,321+Math.sin(a)*136,18);circle('#aa7057',480+Math.cos(a)*25,321+Math.sin(a)*25,21);centerAt('↻',480,321,'#8c5d53',28);rect('#8d5e69',285,520,390,15);rect('#9bc495',285,520,390*Math.min(1,stirAmount/(turns()*Math.PI*2)),15)
+ }else{rect('#513b50',198,189,445,260);rect('#a97a81',212,201,417,62);rect('#e8c3a0',224,211,393,43);const lo=hardMode()?58:48,hi=hardMode()?76:84;rect('#97c5a0',224+393*lo/100,211,393*(hi-lo)/100,43);rect('#513547',224+393*temp/100-4,204,8,56);rect('#382940',220,278,400,155);if(!drag){rect('#b98668',330,352,180,46);rect('#edc186',339,339,162,38)}rect('#8d5969',680,235,178,178);rect(ovenReady?'#f0bb72':'#e9c3a1',695,250,148,148);centerAt(phase==='oven-done'?'DRAG CAKE':'HOLD HEAT',769,310,'#513547',18);rect('#fff0d5',654,452,209,20);if(phase==='oven-done')centerAt('PLATE',759,482,'#513547',17);if(drag){rect('#b98668',drag.x-90,drag.y-15,180,42);rect('#edc186',drag.x-80,drag.y-27,160,35)}centerAt('BAKED '+Math.min(100,Math.floor(heat/(hardMode()?3500:2300)*100))+'%',422,466,'#513547',20)}
+ wrapped(feedback,575,850,18,'#ffe3aa')};
+syncChapter=function(){if(state!=='prep')return oldSync();const k='prep:'+JSON.stringify([phase,picked,feedback]);if(chapterKey===k)return;chapterKey=k;const panel=$('chapter');panel.replaceChildren();panel.className='chapter-bakery';const el=(t,v)=>{const n=document.createElement(t);n.textContent=v;panel.append(n);return n};el('h2','Bake the birthday sponge');el('p',feedback);el('p','Use your finger or mouse on the game canvas. No ingredient buttons.');const b=el('button','RESTART BAKING');b.onclick=()=>retryCurrentStage()};
 })();
 
 /* Birthday Quest 0113 — passport, achievements and opt-in leaderboard. */
@@ -750,8 +776,45 @@ const allBadges=r=>[
  ['FOX','Little Fox Explorer',done(r,'Memories')],['9/9','Master Detective',done(r,'Memories')&&r.searchHints===0],['♪','Melody Master',done(r,'Melody')&&r.musicMisses===0],['PAW','CORTIS Catcher',done(r,'Friends')],['13★','Capricorn Guardian',done(r,'Capricorn')],['🚂','Galaxy Express 0113',r.express],['18','Birthday Baker',r.baked&&r.bakeMistakes===0],['♪+','Perfect Timing',done(r,'Melody')&&r.perfectHits===25],['0113','The 0113 Legend',done(r,'Letters')&&r.hints===0&&r.mistakes===0&&r.retries===0],['0?','No Help Needed',done(r,'Letters')&&r.hints===0],['★','The Hidden Star',r.hidden],['11:13','11:13',r.seconds===673&&done(r,'Letters')],['2X','One More Adventure',r.runNumber>=2&&done(r,'Letters')],['CH','Challenge Champion',done(r,'Letters')&&r.mode==='challenge']
 ];
 const badgeList=r=>allBadges(r).filter(x=>x[2]);
-const snapshot=()=>run?{...run,seconds:Math.max(0,Math.round((performance.now()-run.started)/1000)),date:new Date().toISOString(),alias:'LittleFox',baked:questBaked,bakeMistakes:questBakeMistakes,perfectHits:questPerfectHits}:saved.last;
+const conditions=['Find all 9 memories.','Find all memories without using a search hint.','Complete the melody without missing a note.','Catch all 4 friends.','Restore all 13 stars.','Complete the Starlight Express.','Bake without mistakes.','Hit all 25 notes with perfect timing.','Finish without hints, errors or retries.','Finish without hints.','Discover the secret star.','Finish in exactly 11 minutes 13 seconds.','Finish two adventures.','Complete Challenge Mode.'];
+const symbols=['fox','lens','guitar','paw','constellation','train','cake','music','trophy','shield','star','clock','ticket','crown'];
+function collection(r){const current=new Set(badgeList(r).map(b=>b[1]));return allBadges(r).map((b,i)=>[...b.slice(0,2),current.has(b[1])||Boolean(saved.collection?.[b[1]]),i])}
+function badgeArt(ctx,x,y,size,index,earned=true){
+ const colors=['#d77d43','#7ab3b6','#bb8ba9','#86b88e','#9995d7','#77a7c6','#e5a5b4','#cba8e4','#e9b959','#82b5a2','#e4b964','#bd9bb4','#d59a6b','#d0a1d4'];
+ const u=size/32;ctx.save();ctx.translate(x,y);ctx.scale(u,u);if(!earned)ctx.globalAlpha=.62;const base=earned?colors[index]:'#ada6a5',ink='#563d4a',cream='#fff2d2';const R=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h)};
+ R(8,1,16,30,ink);R(1,8,30,16,ink);R(4,4,24,24,ink);R(9,3,14,26,'#e6b575');R(3,9,26,14,'#e6b575');R(6,6,20,20,base);R(9,5,14,22,base);R(5,9,22,14,base);
+ const star=(x,y)=>{R(x-2,y-8,4,16,cream);R(x-8,y-2,16,4,cream);R(x-5,y-5,10,10,cream);R(x-2,y-2,4,4,'#f6ca78')};
+ switch(symbols[index]){
+ case 'fox':R(8,9,16,15,ink);R(8,7,5,8,'#e68b43');R(19,7,5,8,'#e68b43');R(10,12,12,10,'#e68b43');R(11,18,10,5,cream);R(11,14,2,2,ink);R(19,14,2,2,ink);R(15,20,2,2,ink);break;
+ case 'lens':R(8,8,13,13,ink);R(10,10,9,9,'#c9f0e7');R(19,18,4,4,ink);R(22,21,4,6,ink);break;
+ case 'guitar':R(10,16,9,9,ink);R(8,18,8,7,'#f0c081');R(15,13,8,5,'#e3a162');R(20,7,4,10,cream);R(12,19,3,3,ink);break;
+ case 'paw':R(11,17,10,8,cream);[[7,13],[12,8],[18,8],[23,13]].forEach(([a,b])=>R(a,b,4,5,cream));break;
+ case 'constellation':[[8,10],[12,19],[16,22],[22,14],[25,9],[18,12]].forEach(([a,b])=>R(a,b,3,3,cream));ctx.strokeStyle=cream;ctx.lineWidth=1;ctx.beginPath();[[9,11],[13,20],[17,23],[23,15],[26,10],[19,13],[9,11]].forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.stroke();break;
+ case 'train':R(6,12,20,11,ink);R(8,14,16,7,cream);R(8,8,9,8,ink);R(10,10,5,4,'#c5e7e9');R(21,8,3,5,ink);R(9,23,5,4,ink);R(20,23,5,4,ink);break;
+ case 'cake':R(7,15,18,10,ink);R(9,16,14,7,cream);R(9,15,14,4,'#e994a7');R(12,9,3,6,cream);R(18,9,3,6,cream);R(12,6,3,3,'#f8d079');R(18,6,3,3,'#f8d079');break;
+ case 'music':R(18,7,3,15,cream);R(9,19,12,6,cream);R(21,7,5,4,cream);R(7,6,5,2,'#f6cf7d');break;
+ case 'trophy':R(9,8,14,10,cream);R(6,9,3,6,cream);R(23,9,3,6,cream);R(14,18,4,5,cream);R(10,23,12,3,cream);break;
+ case 'shield':R(8,8,16,12,cream);R(11,20,10,3,cream);R(14,23,4,3,cream);R(12,14,3,3,ink);R(15,17,3,3,ink);R(18,11,3,6,ink);break;
+ case 'star':star(16,16);break;
+ case 'clock':R(8,8,16,16,cream);R(6,11,20,10,cream);R(15,10,2,7,ink);R(15,16,6,2,ink);break;
+ case 'ticket':R(6,11,20,12,cream);R(6,15,2,4,base);R(24,15,2,4,base);R(19,12,2,10,ink);R(9,15,7,3,ink);break;
+ case 'crown':R(7,12,18,11,cream);R(7,9,4,7,cream);R(14,7,4,9,cream);R(21,9,4,7,cream);R(8,21,16,2,ink);break;
+ }ctx.restore()}
+function badgeCanvas(d,i,earned){const c=el('canvas',undefined,d);c.width=c.height=64;c.className='qp-pixel-badge';c.setAttribute('aria-label',symbols[i]);badgeArt(c.getContext('2d'),0,0,64,i,earned);return c}
+
+const snapshot=()=>run?{...run,seconds:Math.max(0,Math.round((performance.now()-run.started)/1000)),date:new Date().toISOString(),alias:'LittleFox',baked:questBaked,bakeMistakes:questBakeMistakes,perfectHits:questPerfectHits}:saved.last||{id:'01130000',seconds:0,date:new Date().toISOString(),alias:'LittleFox',mode:questMode,stamps:[],hints:0,mistakes:0,retries:0};
+if(!saved.collection)saved.collection={};if(saved.last)badgeList(saved.last).forEach(b=>saved.collection[b[1]]=true);persist();
 const style=document.createElement('style');style.textContent=`
+#quest-passport{position:fixed!important;z-index:1000;inset:10px;max-width:820px;max-height:calc(100dvh - 20px);margin:auto!important;overflow:auto;overscroll-behavior:contain;box-shadow:0 0 0 100vmax rgba(15,10,23,.8);touch-action:pan-y}
+#quest-passport .qp-pixel-badge{width:64px;height:64px;border:0;border-radius:0;margin:0 auto 8px;image-rendering:pixelated;background:none;touch-action:manipulation}
+#quest-passport .qp-badge{cursor:pointer;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit}
+#quest-passport .qp-badge small{font-size:11px}#quest-passport .qp-badge.locked{filter:grayscale(.75)}
+#quest-passport .qp-close{position:sticky;top:0;z-index:2;display:block;margin-left:auto}
+#quest-badge-toast{position:fixed;right:16px;top:65px;z-index:1001;background:#ffdfa6;color:#513547;border:3px solid #bd956e;border-radius:8px;padding:10px;box-shadow:0 4px 0 #805b69;pointer-events:none}
+#quest-badge-toast[hidden]{display:none}#quest-badge-toast:not([hidden]){display:flex;align-items:center;gap:8px;max-width:min(360px,90vw)}#quest-badge-toast canvas{width:44px;height:44px;border:0;image-rendering:pixelated}
+@keyframes badgeFly{from{transform:translateY(50px) scale(.6);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+#quest-badge-toast:not([hidden]){animation:badgeFly .45s ease-out}
+
 #quest-passport{margin:16px 0;padding:20px 14px;background:#34283f;border:2px solid #bd956e;border-radius:8px;color:#f8e7d4;text-align:center}
 #quest-passport[hidden],#quest-hall-open[hidden]{display:none!important}
 #quest-passport h2{font-size:clamp(20px,4vw,30px);color:#ffe3ae;margin:4px 0 12px}
@@ -806,20 +869,21 @@ const section=document.createElement('section');section.id='quest-passport';sect
 const hall=document.createElement('button');hall.id='quest-hall-open';hall.textContent='🏆 HALL OF FAME';hall.hidden=true;
 const parent=document.querySelector('main'),chapter=document.getElementById('chapter'),badgeOpen=document.createElement('button');badgeOpen.id='quest-badge-open';badgeOpen.type='button';badgeOpen.hidden=true;
 if(parent.insertBefore){parent.insertBefore(badgeOpen,$('game'));parent.insertBefore(hall,chapter);parent.insertBefore(section,chapter)}else parent.append(badgeOpen,hall,section);
-let badgeKey='',latestBadge='';
+let badgeKey='',latestBadge='',toastTimer=null;const toast=document.createElement('div');toast.id='quest-badge-toast';toast.hidden=true;toast.setAttribute('role','status');parent.append(toast);
 const el=(tag,str,par=section)=>{let n=document.createElement(tag);if(str!==undefined)n.textContent=str;par.append(n);return n};
 const btn=(str,f,par=section)=>{let n=el('button',str,par);n.type='button';n.onclick=f;return n};
 const row=()=>{const n=el('div');n.className='qp-actions';return n};
 function changeAlias(r,p){r.alias=p+'-'+r.id.replace(/-/g,'').slice(0,4).toUpperCase();persist();render(true)}
-function finish(){if(!run||run.stamps.length<5)return;run.stamps.push('Letters');run.baked=questBaked;run.bakeMistakes=questBakeMistakes;run.perfectHits=questPerfectHits;run.mistakes+=questBakeMistakes;run.seconds=Math.max(1,Math.round((performance.now()-run.started)/1000));run.date=new Date().toISOString();run.runNumber=(saved.count||0)+1;run.alias=prefixes[parseInt(run.id.slice(0,2),16)%prefixes.length]+'-'+run.id.replace(/-/g,'').slice(0,4).toUpperCase();const archive=saved.archive||[];if(saved.last?.deleteToken)archive.push(saved.last);const challengeRuns=run.mode==='challenge'?[...(saved.challengeRuns||[]),{seconds:run.seconds,hints:run.hints,mistakes:run.mistakes,retries:run.retries,alias:run.alias}].sort((a,b)=>a.seconds-b.seconds).slice(0,10):(saved.challengeRuns||[]);saved={...saved,archive,challengeRuns,count:run.runNumber,last:{...run}};persist();view=true;bookOpen=false;bookPage=0;rankMode=run.mode||'story';loaded=false;message='';run=null;render(true);refresh()}
+function finish(){if(!run||run.stamps.length<5)return;run.stamps.push('Letters');run.baked=questBaked;run.bakeMistakes=questBakeMistakes;run.perfectHits=questPerfectHits;run.mistakes+=questBakeMistakes;run.seconds=Math.max(1,Math.round((performance.now()-run.started)/1000));run.date=new Date().toISOString();run.runNumber=(saved.count||0)+1;run.alias=prefixes[parseInt(run.id.slice(0,2),16)%prefixes.length]+'-'+run.id.replace(/-/g,'').slice(0,4).toUpperCase();const archive=saved.archive||[];if(saved.last?.deleteToken)archive.push(saved.last);const challengeRuns=run.mode==='challenge'?[...(saved.challengeRuns||[]),{seconds:run.seconds,hints:run.hints,mistakes:run.mistakes,retries:run.retries,alias:run.alias}].sort((a,b)=>a.seconds-b.seconds).slice(0,10):(saved.challengeRuns||[]);saved={...saved,archive,challengeRuns,count:run.runNumber,last:{...run}};persist();view=true;bookOpen=true;bookPage=1;rankMode=run.mode||'story';loaded=false;message='';run=null;render(true);refresh()}
 function stamp(s){if(run&&!run.stamps.includes(s))run.stamps.push(s)}
-function track(){if(state!==prevState){if(state==='search'&&prevState==='guide'){run=initial();badgeKey='';latestBadge=''}if(state==='music'&&found.size===9)stamp('Memories');if(state==='hunt'&&rhythmOK)stamp('Melody');if(state==='constellation'&&membersFound.size===4)stamp('Friends');if(['prep','bakery','stage'].includes(state)&&skyLit.size===6){stamp('Capricorn');if(run&&window.starlightExpress)run.express=true;}if(state==='end'&&prevState==='stage')stamp('Birthday');if(state==='letters'&&prevState==='secret')finish();if(state==='start'){run=null;view=false;section.hidden=true}prevState=state}
+function track(){if(run){if(found.size===9)stamp('Memories');if(rhythmOK)stamp('Melody');if(membersFound.size===4)stamp('Friends');if(skyLit.size===6){stamp('Capricorn');if(window.starlightExpress)run.express=true}}if(state!==prevState){if(state==='search'&&prevState==='guide'){run=initial();badgeKey='';latestBadge=''}if(state==='music'&&found.size===9)stamp('Memories');if(state==='hunt'&&rhythmOK)stamp('Melody');if(state==='constellation'&&membersFound.size===4)stamp('Friends');if(['prep','bakery','stage'].includes(state)&&skyLit.size===6){stamp('Capricorn');if(run&&window.starlightExpress)run.express=true;}if(state==='end'&&prevState==='stage')stamp('Birthday');if(state==='letters'&&prevState==='secret')finish();if(state==='start'){run=null;view=false;section.hidden=true;window.questPassportOpen=false}prevState=state}
  if(run&&state==='constellation'&&cosmicMode==='hub'&&skyLit.size<6&&!run.hidden&&Math.hypot(spaceX-2070,spaceY-1320)<70){run.hidden=true;skyMessage='Secret star discovered! A special badge awaits.';rewardTing()}
  hall.hidden=state==='start'||!['guide','end','secret','letters'].includes(state);
- const r=snapshot(),badges=r?badgeList(r):[];badgeOpen.hidden=!r||['start','mode','story'].includes(state);
+ const r=snapshot();if(run||saved.last){let newly=[];for(const b of badgeList(r))if(!saved.collection[b[1]]){saved.collection[b[1]]=true;newly.push(b[1])}if(newly.length){persist();toast.replaceChildren();const name=newly.at(-1),i=allBadges(r).findIndex(b=>b[1]===name);badgeCanvas(toast,i,true);el('span','✦ BADGE UNLOCKED! '+name,toast);toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,3200)}}
+ const badges=collection(r).filter(b=>b[2]);badgeOpen.hidden=['start','mode','story'].includes(state);
  const key=badges.map(b=>b[1]).join('|');if(key!==badgeKey){const before=badgeKey.split('|');const added=badges.filter(b=>!before.includes(b[1]));if(added.length)latestBadge=added.at(-1)[1];badgeKey=key}
- if(r)badgeOpen.textContent='🏅 PASSPORT • '+badges.length+'/'+allBadges(r).length+' BADGES'+(latestBadge?' · '+latestBadge:'');
- if(view&&!section.hidden)render();
+ if(r)badgeOpen.textContent='🏅 OPEN PASSPORT • '+badges.length+'/'+allBadges(r).length+' BADGES'+(latestBadge?' · '+latestBadge:'');
+ window.questPassportOpen=view&&!section.hidden;if(window.questPassportOpen)render();
 
 }
 const previousSync=sync;sync=function(){previousSync();track()};
@@ -836,20 +900,20 @@ const oldCosmicRetry=cosmicRetry;cosmicRetry=function(){if(run&&cosmicMode==='tr
 const oldStartRhythm=startRhythm;startRhythm=function(){if(run&&rhythmDone&&!rhythmOK)run.retries++;return oldStartRhythm()};
 const oldWorld=drawCosmicWorld;drawCosmicWorld=function(now){oldWorld(now);if(run&&!run.hidden&&cosmicMode==='hub'&&skyLit.size<6){const x=2070-spaceCamX,y=1320-spaceCamY;if(x>20&&x<940&&y>115&&y<600){starShape(x,y,3,'#d8aedb')}}};
 function drawPassport(r,c){c.width=1200;c.height=900;const ctx=c.getContext('2d'),old=g;const paper='#fff1d6',ink='#513a47',gold='#ba8965',muted='#876074';const fill=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)};const txt=(t,x,y,size=22,col=ink,bold=false)=>{ctx.fillStyle=col;ctx.font=(bold?'bold ':'')+size+'px monospace';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(t,x,y,520)};fill(0,0,1200,900,'#352641');fill(25,25,575,850,paper);fill(601,25,574,850,'#f9e5c8');fill(590,25,20,850,'#c9a98d');for(let i=0;i<2;i++){ctx.strokeStyle=gold;ctx.lineWidth=3;ctx.strokeRect(42+i*575,42,540,816)}txt('ADVENTURE PASSPORT',312,68,30,muted,true);txt('THE BIRTHDAY QUEST • 0113',312,109,20,muted);fill(220,157,185,215,'#edd1b0');try{g=ctx;animal(249,173,'Seonghyeon',8)}finally{g=old}txt(r.passportName?.trim()||r.alias,312,392,27,ink,true);txt((r.mode==='challenge'?'CHALLENGE':'STORY')+' MODE',312,438,22,muted,true);txt('PLAYER #'+r.id.replace(/-/g,'').slice(0,8).toUpperCase(),312,477,18);txt('TIME '+timeFmt(r.seconds)+'  •  HINTS '+r.hints,312,524,23);txt('ERRORS '+r.mistakes+'  •  RETRIES '+r.retries,312,561,22);txt('ISSUED '+r.date.slice(0,10),312,610,19);txt('HAPPY 18TH BIRTHDAY',312,690,26,muted,true);txt('For Seonghyeon • 0113',312,732,20);txt('01',312,825,15,muted);
-txt('MEMORY STAMPS',888,68,29,muted,true);const labels=['MEMORIES','MELODY','FRIENDS','CAPRICORN','BIRTHDAY','LETTERS'],symbols=['9/9','25/25','4/4','13/13','0113','MAIL'];for(let i=0;i<6;i++){const x=645+(i%2)*250,y=122+Math.floor(i/2)*104;ctx.strokeStyle=i%2?'#71968a':'#ad778a';ctx.lineWidth=3;ctx.strokeRect(x,y,230,88);txt(symbols[i],x+115,y+9,29,i%2?'#557b70':'#925c74',true);txt(labels[i],x+115,y+52,17)}txt('EARNED BADGES',888,450,25,muted,true);const earned=badgeList(r);earned.forEach((v,i)=>{const x=650+(i%2)*250,y=495+Math.floor(i/2)*40;fill(x+2,y,34,30,'#edbe79');txt(v[0],x+19,y+5,12,ink,true);txt(v[1],x+131,y+5,14,ink,true)});txt('02',888,825,15,muted)}
+txt('MEMORY STAMPS',888,68,29,muted,true);const labels=['MEMORIES','MELODY','FRIENDS','CAPRICORN','BIRTHDAY','LETTERS'],symbols=['9/9','25/25','4/4','13/13','0113','MAIL'];for(let i=0;i<6;i++){const x=645+(i%2)*250,y=122+Math.floor(i/2)*104;ctx.strokeStyle=i%2?'#71968a':'#ad778a';ctx.lineWidth=3;ctx.strokeRect(x,y,230,88);txt(symbols[i],x+115,y+9,29,i%2?'#557b70':'#925c74',true);txt(labels[i],x+115,y+52,17)}txt('EARNED BADGES',888,450,25,muted,true);const earned=collection(r).filter(b=>b[2]);earned.forEach((v,i)=>{const x=650+(i%2)*250,y=495+Math.floor(i/2)*40;badgeArt(ctx,x+1,y,35,v[3],true);txt(v[1],x+131,y+5,14,ink,true)});txt('02',888,825,15,muted)}
 async function saveImage(r){const c=document.createElement('canvas');drawPassport(r,c);c.toBlob(async blob=>{if(!blob)return;const file=new File([blob],'0113-Birthday-Passport.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'My 0113 Birthday Passport'});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)},'image/png')}
 async function request(method='GET',body=null){const res=await fetch(API+(method==='GET'?'?sort='+tab+'&mode='+rankMode:''),{method,cache:'no-store',...(body?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});const data=await res.json();if(!res.ok)throw Error(data.error||'Leaderboard unavailable.');return data}
 async function refresh(){if(busy)return;busy=true;message='Loading leaderboard…';render(true);try{const d=await request();scores=d.scores||[];total=d.total||0;loaded=true;message=''}catch(e){loaded=false;scores=[];message='Online ranks unavailable. Your passport is still saved on this device.'}finally{busy=false;render(true)}}
 async function publish(r){if(busy||r.published)return;busy=true;message='Publishing score…';render(true);try{r.deleteToken=r.deleteToken||uid();persist();const data=await request('POST',{id:r.id,token:r.deleteToken,alias:r.alias,mode:r.mode||'story',seconds:r.seconds,hints:r.hints,mistakes:r.mistakes,retries:r.retries,hidden:r.hidden,runNumber:r.runNumber,searchHints:r.searchHints,musicMisses:r.musicMisses});r.published=true;r.deleteToken=data.token;rankMode=r.mode||'story';persist();message='Score published!';}catch(e){message=e.message}finally{busy=false;render(true);if(r.published)refresh()}}
 async function remove(r){if(busy||!r.deleteToken)return;busy=true;try{await request('DELETE',{id:r.id,token:r.deleteToken});r.published=false;delete r.deleteToken;persist();message='Score removed.'}catch(e){message=e.message}finally{busy=false;render(true);refresh()}}
 function portrait(parent,cls='qp-emblem'){const c=el('canvas',undefined,parent);c.className=cls;c.width=132;c.height=150;c.setAttribute('aria-label','Seonghyeon fox mascot');const old=g;try{g=c.getContext('2d');animal(31,20,'Seonghyeon',5)}finally{g=old}return c}
-function renderBook(r){if(!bookOpen){const cover=btn('',()=>{bookOpen=true;bookPage=0;render(true)});cover.className='qp-book-cover';cover.setAttribute('aria-label','Open birthday passport');el('strong','ADVENTURE PASSPORT',cover);el('small','THE BIRTHDAY QUEST • 0113',cover);portrait(cover);el('b',r.mode==='challenge'?'CHALLENGE EDITION':'STORY EDITION',cover);el('small',badgeList(r).length+' EARNED BADGES • TAP TO OPEN',cover);btn('VIEW BADGES',()=>{bookOpen=true;bookPage=1;render(true)});return}
+function renderBook(r){if(!bookOpen){const cover=btn('',()=>{bookOpen=true;bookPage=0;render(true)});cover.className='qp-book-cover';cover.setAttribute('aria-label','Open birthday passport');el('strong','ADVENTURE PASSPORT',cover);el('small','THE BIRTHDAY QUEST • 0113',cover);portrait(cover);el('b',r.mode==='challenge'?'CHALLENGE EDITION':'STORY EDITION',cover);el('small',collection(r).filter(b=>b[2]).length+' EARNED BADGES • TAP TO OPEN',cover);btn('VIEW BADGES',()=>{bookOpen=true;bookPage=1;render(true)});return}
  const spread=el('div');spread.className='qp-spread';const page=(title,num)=>{const p=el('div',undefined,spread);p.className='qp-page';el('h3',title,p);return p};const foot=(p,n)=>{const f=el('small',n,p);f.className='qp-page-number'};
  if(bookPage===0){const p=page('PLAYER DETAILS','01');portrait(p);const nameLabel=el('label','PLAYER NAME / NICKNAME',p);nameLabel.className='qp-name';const input=el('input',undefined,nameLabel);input.type='text';input.maxLength=28;input.placeholder='Your nickname';input.autocomplete='off';input.value=r.passportName||'';input.addEventListener('input',()=>{r.passportName=input.value.slice(0,28).replace(/[\u0000-\u001f\u007f]/g,'');if(run)run.passportName=r.passportName;persist()});el('small','Printed on your passport only. Use a nickname if you share it.',nameLabel);const d=el('div',undefined,p);d.className='qp-data';for(const [k,v] of [['MODE',(r.mode||'story').toUpperCase()],['TIME',timeFmt(r.seconds)],['ERRORS',String(r.mistakes)],['HINTS',String(r.hints)]]){const q=el('div',k,d);el('b',v,q)}el('p','Issued '+r.date.slice(0,10)+' • #'+r.id.slice(0,8).toUpperCase(),p);foot(p,'01');const right=page('MEMORY STAMPS','02');const stamps=el('div',undefined,right);stamps.className='qp-stamps';['9/9|Memories','25/25|Melody','4/4|Friends','13/13|Capricorn','0113|Birthday','MAIL|Letters'].forEach(item=>{const [sym,t]=item.split('|');const q=el('div',undefined,stamps);q.className='qp-stamp'+(done(r,t)?'':' locked');el('b',sym,q);el('span',t,q)});foot(right,'02')}
- else{const earned=allBadges(r);const left=page('ACHIEVEMENTS','03'),right=page('KEEPSAKES','04');for(const [p,items,n] of [[left,earned.slice(0,Math.ceil(earned.length/2)),'03'],[right,earned.slice(Math.ceil(earned.length/2)),'04']]){const b=el('div',undefined,p);b.className='qp-badges';for(const [sym,name,unlocked] of items){const d=el('div',undefined,b);d.className='qp-badge'+(unlocked?'':' locked');el('b',unlocked?sym:'🔒',d);el('span',name,d);el('small',unlocked?'EARNED':'LOCKED',d)}foot(p,n)}}
- const turn=row();btn('CLOSE PASSPORT',()=>{bookOpen=false;render(true)},turn);btn('PREVIOUS PAGES',()=>{bookPage=0;render(true)},turn).disabled=bookPage===0;btn('NEXT PAGES',()=>{bookPage=1;render(true)},turn).disabled=bookPage===1;if(!run)btn('SAVE / SHARE PASSPORT PNG',()=>saveImage(r),row());
+ else{const earned=collection(r);const left=page('BADGE COLLECTION','03'),right=page('KEEPSAKES','04');for(const [p,items,n] of [[left,earned.slice(0,Math.ceil(earned.length/2)),'03'],[right,earned.slice(Math.ceil(earned.length/2)),'04']]){const b=el('div',undefined,p);b.className='qp-badges';for(const [sym,name,unlocked,i] of items){const d=el('button',undefined,b);d.type='button';d.className='qp-badge'+(unlocked?'':' locked');badgeCanvas(d,i,unlocked);el('span',name,d);const detail=el('small',unlocked?'EARNED':'LOCKED',d);d.onclick=()=>{detail.textContent=conditions[i]};d.setAttribute('aria-label',name+' — '+conditions[i])}foot(p,n)}}
+ const turn=row();btn('CLOSE PASSPORT',()=>{bookOpen=false;render(true)},turn);btn('PLAYER DETAILS',()=>{bookPage=0;render(true)},turn).disabled=bookPage===0;btn('BADGE COLLECTION',()=>{bookPage=1;render(true)},turn).disabled=bookPage===1;if(!run&&saved.last)btn('SAVE / SHARE PASSPORT PNG',()=>saveImage(r),row());
 }
-function render(force=false){if(!view)return;section.hidden=false;let r=snapshot();const key=JSON.stringify([r?.id,badgeKey,r?.stamps,r?.alias,r?.published,tab,rankMode,bookOpen,bookPage,busy,message,total,loaded,scores]);if(!force&&key===lastRender)return;lastRender=key;section.replaceChildren();el('h2',r?'YOUR 0113 ADVENTURE PASSPORT':'THE 0113 HALL OF FAME');if(r){renderBook(r);if(run){btn('RETURN TO GAME',()=>{view=false;section.hidden=true},row());return}if(!r.published){const label=el('label','Choose a game nickname (no personal details):');const select=el('select',undefined,label);for(const p of prefixes){const o=el('option',p,select);o.value=p}select.value=r.alias.split('-')[0];select.onchange=()=>changeAlias(r,select.value);el('p','Publishing is optional. Your game nickname, result and time will be visible to everyone.');btn('PUBLISH MY SCORE',()=>publish(r)).disabled=busy}else{el('p','Your score is public.');btn('REMOVE MY SCORE',()=>remove(r)).disabled=busy}btn('PLAY AGAIN',()=>reset(),row());const prior=(saved.archive||[]).filter(x=>x.deleteToken);if(prior.length){el('h2','Earlier published scores');for(const old of prior){const a=row();el('span',old.alias+' · '+timeFmt(old.seconds),a);btn('REMOVE',()=>remove(old),a).disabled=busy}}}else el('p','Finish the adventure and reach the birthday letter wall to earn your signature passport.');el('h2','THE 0113 HALL OF FAME');const modes=row();for(const [k,label] of [['story','STORY RANKS'],['challenge','CHALLENGE RANKS']]){const b=btn(label,()=>{rankMode=k;scores=[];loaded=false;refresh()},modes);b.disabled=busy;b.setAttribute('aria-pressed',String(rankMode===k))}const tabs=row();for(const [k,label] of [['speed','SPEEDRUN'],['perfect','PERFECT RUN'],['all','ALL FINISHERS']]){const b=btn(label,()=>{tab=k;scores=[];loaded=false;refresh()},tabs);b.disabled=busy;b.setAttribute('aria-pressed',String(tab===k))}const refreshButton=btn('REFRESH RANKS',refresh,tabs);refreshButton.disabled=busy;const status=el('p',message||(!loaded?'Tap Refresh to load scores.':total+' public finishes'));status.className='qp-status';const list=el('div');list.className='qp-table';scores.forEach((s,i)=>{const q=el('div',undefined,list);q.className='qp-score';el('b',String(i+1).padStart(2,'0'),q);const t=el('div',s.alias,q);el('small',s.hints+' hints · '+s.mistakes+' errors · '+s.retries+' retries',t);el('b',timeFmt(s.seconds),q)});if(loaded&&!scores.length)el('p','Be the first to enter the Hall of Fame.');el('p','Fan-made, self-reported gameplay scores; not an official competition.');btn('CLOSE',()=>{view=false;section.hidden=true});}
+function render(force=false){if(!view)return;section.hidden=false;window.questPassportOpen=true;clearInput();let r=snapshot();const key=JSON.stringify([r?.id,badgeKey,r?.stamps,r?.alias,r?.published,tab,rankMode,bookOpen,bookPage,busy,message,total,loaded,scores]);if(!force&&key===lastRender)return;lastRender=key;section.replaceChildren();const close=btn('✕ CLOSE',()=>{view=false;section.hidden=true;window.questPassportOpen=false;clearInput()});close.className='qp-close';el('h2',r?'YOUR 0113 ADVENTURE PASSPORT':'THE 0113 HALL OF FAME');if(r){renderBook(r);if(run||!saved.last){btn('RETURN TO GAME',()=>{view=false;section.hidden=true;window.questPassportOpen=false;clearInput()},row());return}if(!r.published){const label=el('label','Choose a game nickname (no personal details):');const select=el('select',undefined,label);for(const p of prefixes){const o=el('option',p,select);o.value=p}select.value=r.alias.split('-')[0];select.onchange=()=>changeAlias(r,select.value);el('p','Publishing is optional. Your game nickname, result and time will be visible to everyone.');btn('PUBLISH MY SCORE',()=>publish(r)).disabled=busy}else{el('p','Your score is public.');btn('REMOVE MY SCORE',()=>remove(r)).disabled=busy}btn('PLAY AGAIN',()=>reset(),row());const prior=(saved.archive||[]).filter(x=>x.deleteToken);if(prior.length){el('h2','Earlier published scores');for(const old of prior){const a=row();el('span',old.alias+' · '+timeFmt(old.seconds),a);btn('REMOVE',()=>remove(old),a).disabled=busy}}}else el('p','Finish the adventure and reach the birthday letter wall to earn your signature passport.');el('h2','THE 0113 HALL OF FAME');const modes=row();for(const [k,label] of [['story','STORY RANKS'],['challenge','CHALLENGE RANKS']]){const b=btn(label,()=>{rankMode=k;scores=[];loaded=false;refresh()},modes);b.disabled=busy;b.setAttribute('aria-pressed',String(rankMode===k))}const tabs=row();for(const [k,label] of [['speed','SPEEDRUN'],['perfect','PERFECT RUN'],['all','ALL FINISHERS']]){const b=btn(label,()=>{tab=k;scores=[];loaded=false;refresh()},tabs);b.disabled=busy;b.setAttribute('aria-pressed',String(tab===k))}const refreshButton=btn('REFRESH RANKS',refresh,tabs);refreshButton.disabled=busy;const status=el('p',message||(!loaded?'Tap Refresh to load scores.':total+' public finishes'));status.className='qp-status';const list=el('div');list.className='qp-table';scores.forEach((s,i)=>{const q=el('div',undefined,list);q.className='qp-score';el('b',String(i+1).padStart(2,'0'),q);const t=el('div',s.alias,q);el('small',s.hints+' hints · '+s.mistakes+' errors · '+s.retries+' retries',t);el('b',timeFmt(s.seconds),q)});if(loaded&&!scores.length)el('p','Be the first to enter the Hall of Fame.');el('p','Fan-made, self-reported gameplay scores; not an official competition.');btn('CLOSE',()=>{view=false;section.hidden=true;window.questPassportOpen=false;clearInput()});}
 badgeOpen.onclick=()=>{view=true;bookOpen=true;bookPage=1;render(true);if(section.scrollIntoView)section.scrollIntoView({behavior:'smooth',block:'start'})};
 hall.onclick=()=>{view=true;render(true);refresh();section.scrollIntoView({behavior:'smooth',block:'start'})};
 track();
