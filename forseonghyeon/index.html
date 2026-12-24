@@ -964,7 +964,7 @@ track();
 (function(){
 if(location.protocol!=='https:' || location.hostname!=='jiank9411-lang.github.io' || !location.pathname.startsWith('/forseonghyeon/'))return;
 const endpoint='https://time-machine-seat-0113.smartdragonfly64.chatgpt.site/api/quest-traffic';
-const fire=e=>{try{fetch(endpoint,{method:'POST',body:e,headers:{'Content-Type':'text/plain'},credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})}catch(_){}};
+const fire=e=>{try{fetch(endpoint,{method:'POST',body:projectCreator+':'+e,headers:{'Content-Type':'text/plain'},credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})}catch(_){}};
 if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true)return;
 fire('view');fire(matchMedia('(pointer:coarse)').matches?'mobile':'desktop');
 let prior=state, seen=new Set();
